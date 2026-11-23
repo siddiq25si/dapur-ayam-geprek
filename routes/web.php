@@ -6,26 +6,23 @@ use App\Http\Controllers\AdminPelangganController;
 use App\Http\Controllers\AdminPengaturanController;
 use App\Http\Controllers\AdminPesananController;
 use App\Http\Controllers\AuthController;
-use Illuminate\Support\Facades\Auth;
+use App\Http\Controllers\CheckoutController;
+use App\Http\Controllers\HomeController;
+use App\Http\Controllers\KeranjangController;
+use App\Http\Controllers\PelangganPesananController;
 use Illuminate\Support\Facades\Route;
 
+// ==========================================
 // 1. ZONA PUBLIK / GUEST
-Route::get('/', function () {
-    $status = Auth::check()
-        ? 'Login sebagai: ' . Auth::user()->nama . ' (' . Auth::user()->role . ')'
-        : 'Mode Guest (Belum Login)';
+// ==========================================
+Route::get('/', [HomeController::class, 'index'])->name('home');
+Route::get('/menu', [HomeController::class, 'menu'])->name('menu.katalog');
 
-    return "
-        <div style='font-family:sans-serif; padding:40px;'>
-            <h2>🍗 Beranda Dapur Ayam Geprek</h2>
-            <p>Status saat ini: <strong>{$status}</strong></p>
-            <a href='/login'>Ke Halaman Login</a> |
-            <a href='/register'>Ke Halaman Register</a> |
-            <a href='/admin/dashboard'>Ke Admin Dashboard</a>
-            " . (Auth::check() ? "<form action='/logout' method='POST' style='margin-top:15px;'>" . csrf_field() . "<button type='submit'>Logout</button></form>" : "") . "
-        </div>
-    ";
-})->name('home');
+// Keranjang Belanja (Session)
+Route::get('/keranjang', [KeranjangController::class, 'index'])->name('keranjang.index');
+Route::post('/keranjang/tambah/{menu}', [KeranjangController::class, 'tambah'])->name('keranjang.tambah');
+Route::patch('/keranjang/update/{id_menu}', [KeranjangController::class, 'update'])->name('keranjang.update');
+Route::delete('/keranjang/hapus/{id_menu}', [KeranjangController::class, 'hapus'])->name('keranjang.hapus');
 
 // Rute Autentikasi
 Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
@@ -34,12 +31,21 @@ Route::get('/register', [AuthController::class, 'showRegister'])->name('register
 Route::post('/register', [AuthController::class, 'register'])->name('register.post');
 Route::post('/logout', [AuthController::class, 'logout'])->middleware('checkislogin')->name('logout');
 
-// 2. ZONA PELANGGAN
+// ==========================================
+// 2. ZONA PELANGGAN (Wajib Login & Role Pelanggan)
+// ==========================================
 Route::middleware(['checkislogin', 'checkrole:pelanggan'])->group(function () {
-    // Rute Pelanggan (Tahap 5)
+    Route::get('/checkout', [CheckoutController::class, 'index'])->name('checkout.index');
+    Route::post('/checkout', [CheckoutController::class, 'store'])->name('checkout.store');
+
+    Route::get('/pesanan-saya', [PelangganPesananController::class, 'index'])->name('pelanggan.pesanan.index');
+    Route::get('/pesanan-saya/{pesanan}', [PelangganPesananController::class, 'show'])->name('pelanggan.pesanan.show');
+    Route::post('/pesanan-saya/{pesanan}/pembayaran', [PelangganPesananController::class, 'uploadBukti'])->name('pelanggan.pembayaran.upload');
 });
 
-// 3. ZONA ADMIN DASHBOARD
+// ==========================================
+// 3. ZONA ADMIN DASHBOARD (Wajib Login & Role Admin)
+// ==========================================
 Route::prefix('admin')->name('admin.')->middleware(['checkislogin', 'checkrole:admin'])->group(function () {
     Route::get('/dashboard', [AdminDashboardController::class, 'index'])->name('dashboard');
     Route::resource('menu', AdminMenuController::class)->except(['show']);
