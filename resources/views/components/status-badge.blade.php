@@ -11,6 +11,6 @@
     };
 @endphp
 
-<span {{ $attributes->merge(['class' => "badge border fw-semibold px-2 py-1 {$badgeClass}"]) }}>
+<span {{ $attributes->merge(['class' => "badge status-pill border fw-semibold px-2 py-1 {$badgeClass}", 'data-status' => \Illuminate\Support\Str::slug($status)]) }}>
     {{ $status }}
 </span>

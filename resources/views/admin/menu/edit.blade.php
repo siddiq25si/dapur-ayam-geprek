@@ -86,7 +86,7 @@
 
                 <div class="col-md-6">
                     <label class="form-label fw-semibold">Ganti Foto Makanan (Opsional)</label>
-                    <input type="file" name="foto" accept="image/*"
+                    <input type="file" name="foto" accept="image/*" data-image-preview="menuImagePreview"
                            class="form-control @error('foto') is-invalid @enderror">
                     <small class="text-muted">Biarkan kosong jika tidak ingin mengganti foto saat ini.</small>
                     @error('foto')
@@ -97,8 +97,10 @@
                         <div class="mt-2">
                             <span class="d-block small text-muted mb-1">Foto Saat Ini:</span>
                             <img src="{{ asset('storage/' . $menu->foto) }}" alt="{{ $menu->nama_menu }}"
-                                 class="rounded border object-fit-cover" style="width: 110px; height: 110px;">
+                                 id="menuImagePreview" class="rounded border object-fit-cover" style="width: 180px; height: 140px;">
                         </div>
+                    @else
+                        <img id="menuImagePreview" class="d-none mt-3 rounded-3 border object-fit-cover" src="" alt="Pratinjau foto menu" style="width: 180px; height: 140px;">
                     @endif
                 </div>
             </div>

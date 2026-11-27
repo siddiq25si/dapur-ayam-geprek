@@ -38,9 +38,22 @@
                 </thead>
                 <tbody>
                     @forelse ($pelanggans as $index => $pelanggan)
+                        @php
+                            $namaPelanggan = $pelanggan->user->nama ?? '-';
+                            $inisialPelanggan = collect(explode(' ', trim($namaPelanggan)))
+                                ->filter()
+                                ->take(2)
+                                ->map(fn ($bagianNama) => mb_substr($bagianNama, 0, 1))
+                                ->implode('');
+                        @endphp
                         <tr>
                             <td class="ps-4">{{ $pelanggans->firstItem() + $index }}</td>
-                            <td class="fw-semibold">{{ $pelanggan->user->nama ?? '-' }}</td>
+                            <td>
+                                <div class="d-flex align-items-center gap-2">
+                                    <span class="customer-avatar" aria-hidden="true">{{ strtoupper($inisialPelanggan ?: '?') }}</span>
+                                    <span class="fw-semibold">{{ $namaPelanggan }}</span>
+                                </div>
+                            </td>
                             <td>{{ $pelanggan->user->email ?? '-' }}</td>
                             <td>{{ $pelanggan->no_hp }}</td>
                             <td style="max-width: 280px;">{{ $pelanggan->alamat }}</td>

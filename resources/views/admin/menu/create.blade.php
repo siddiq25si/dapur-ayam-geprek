@@ -90,11 +90,12 @@
 
                 <div class="col-md-6">
                     <label class="form-label fw-semibold">Foto Makanan (JPG, PNG, WEBP &bull; Maks 2MB)</label>
-                    <input type="file" name="foto" accept="image/*"
+                    <input type="file" name="foto" accept="image/*" data-image-preview="menuImagePreview"
                            class="form-control @error('foto') is-invalid @enderror">
                     @error('foto')
                         <div class="invalid-feedback">{{ $message }}</div>
                     @enderror
+                    <img id="menuImagePreview" class="d-none mt-3 rounded-3 border object-fit-cover" src="" alt="Pratinjau foto menu" style="width: 180px; height: 140px;">
                 </div>
             </div>
 

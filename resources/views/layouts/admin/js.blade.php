@@ -23,22 +23,8 @@
         backdrop.classList.remove('show');
     }
 
-    document.querySelectorAll('[data-confirm]').forEach((form) => {
-        form.addEventListener('submit', (event) => {
-            if (!window.confirm(form.dataset.confirm)) event.preventDefault();
-        });
-    });
-
-    document.querySelectorAll('[data-confirm-cancel]').forEach((form) => {
-        form.addEventListener('submit', (event) => {
-            const status = form.querySelector('[name="status_pesanan"]');
-            if (status && status.value === 'Dibatalkan' && !window.confirm('Batalkan pesanan ini? Tindakan ini akan mengubah status pesanan.')) {
-                event.preventDefault();
-            }
-        });
-    });
-
     document.addEventListener('keydown', (event) => {
         if (event.key === 'Escape') closeSidebar();
     });
 </script>
+@include('layouts.partials.ui-scripts')

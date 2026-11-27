@@ -125,7 +125,11 @@
     <div class="modal-dialog modal-dialog-centered modal-xl">
         <div class="modal-content border-0 bg-dark overflow-hidden">
             <div class="modal-header border-0 text-white"><h2 class="modal-title fs-6" id="galleryLightboxTitle"></h2><button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Tutup"></button></div>
-            <div class="modal-body pt-0 text-center"><img src="" alt="" id="galleryLightboxImage" class="img-fluid rounded-3"></div>
+            <div class="modal-body pt-0 text-center position-relative">
+                <button type="button" class="btn btn-light rounded-circle gallery-lightbox-nav gallery-lightbox-prev" data-gallery-prev aria-label="Foto sebelumnya"><i class="bi bi-chevron-left"></i></button>
+                <img src="" alt="" id="galleryLightboxImage" class="img-fluid rounded-3 gallery-lightbox-image">
+                <button type="button" class="btn btn-light rounded-circle gallery-lightbox-nav gallery-lightbox-next" data-gallery-next aria-label="Foto berikutnya"><i class="bi bi-chevron-right"></i></button>
+            </div>
         </div>
     </div>
 </div>

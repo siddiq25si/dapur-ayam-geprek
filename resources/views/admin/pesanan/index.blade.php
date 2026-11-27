@@ -49,17 +49,30 @@
                 </thead>
                 <tbody>
                     @forelse ($pesanans as $item)
+                        @php
+                            $namaPelanggan = $item->pelanggan->user->nama ?? '-';
+                            $inisialPelanggan = collect(explode(' ', trim($namaPelanggan)))
+                                ->filter()
+                                ->take(2)
+                                ->map(fn ($bagianNama) => mb_substr($bagianNama, 0, 1))
+                                ->implode('');
+                        @endphp
                         <tr>
                             <td class="ps-4 fw-bold">#{{ $item->id_pesanan }}</td>
                             <td>
-                                <div class="fw-semibold">{{ $item->pelanggan->user->nama ?? '-' }}</div>
-                                <small class="text-muted">{{ $item->pelanggan->no_hp ?? '' }}</small>
+                                <div class="d-flex align-items-center gap-2">
+                                    <span class="customer-avatar" aria-hidden="true">{{ strtoupper($inisialPelanggan ?: '?') }}</span>
+                                    <span>
+                                        <span class="fw-semibold d-block">{{ $namaPelanggan }}</span>
+                                        <small class="text-muted">{{ $item->pelanggan->no_hp ?? '' }}</small>
+                                    </span>
+                                </div>
                             </td>
                             <td>
                                 <div>{{ \Carbon\Carbon::parse($item->tanggal_pengantaran)->locale('id')->translatedFormat('d M Y, H:i') }}</div>
                                 <small class="text-muted">Pesan: {{ \Carbon\Carbon::parse($item->tanggal_pesan)->locale('id')->translatedFormat('d M Y') }}</small>
                             </td>
-                            <td class="fw-semibold text-danger">Rp {{ number_format($item->total_harga, 0, ',', '.') }}</td>
+                            <td class="fw-semibold text-danger tabular-nums">Rp {{ number_format($item->total_harga, 0, ',', '.') }}</td>
                             <td>
                                 @if ($item->pembayaran)
                                     <x-status-badge :status="$item->pembayaran->status_verifikasi" />

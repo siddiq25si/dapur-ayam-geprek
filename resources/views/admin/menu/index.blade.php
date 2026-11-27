@@ -94,7 +94,7 @@
                                     {{ $item->kategori_menu }}
                                 </span>
                             </td>
-                            <td class="fw-semibold text-danger">
+                            <td class="fw-semibold text-danger tabular-nums">
                                 Rp {{ number_format($item->harga, 0, ',', '.') }}
                             </td>
                             <td>

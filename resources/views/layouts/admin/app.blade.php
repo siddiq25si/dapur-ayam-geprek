@@ -6,7 +6,7 @@
     <title>@yield('title', 'Dashboard Admin') - Dapur Ayam Geprek</title>
     @include('layouts.admin.css')
 </head>
-<body class="bg-light">
+<body>
     {{-- Sidebar Fixed Kiri --}}
     @include('layouts.admin.sidebar')
     <div class="sidebar-backdrop" id="adminSidebarBackdrop"></div>

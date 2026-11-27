@@ -15,15 +15,28 @@
 
 <div class="container py-4">
     <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
-        <a href="{{ route('pelanggan.pesanan.index') }}" class="btn btn-outline-secondary btn-sm">
+        <a href="{{ route('pelanggan.pesanan.index') }}" class="btn btn-outline-secondary btn-sm no-print">
             <i class="bi bi-arrow-left me-1"></i> Kembali ke Riwayat Pesanan
         </a>
-        <a href="{{ $waUrl }}" target="_blank" rel="noopener noreferrer" class="btn btn-success btn-sm px-3 fw-semibold">
-            <i class="bi bi-whatsapp me-1"></i> Konfirmasi ke Admin via WhatsApp
-        </a>
+        <div class="d-flex gap-2 no-print">
+            <button type="button" class="btn btn-outline-dark btn-sm" onclick="window.print()">
+                <i class="bi bi-printer me-1"></i> Cetak Nota
+            </button>
+            <a href="{{ $waUrl }}" target="_blank" rel="noopener noreferrer" class="btn btn-success btn-sm px-3 fw-semibold">
+                <i class="bi bi-whatsapp me-1"></i> Konfirmasi ke Admin via WhatsApp
+            </a>
+        </div>
     </div>
 
     <div class="row g-4">
+        <div class="col-12 d-none d-print-block">
+            <h1 class="h3 fw-bold">Dapur Ayam Geprek</h1>
+            <p class="mb-1">Nota Pesanan #{{ $pesanan->id_pesanan }} · {{ $jadwal }} WIB</p>
+            <hr>
+        </div>
+        <div class="col-12">
+            <x-order-timeline :status="$pesanan->status_pesanan" />
+        </div>
         <!-- Kolom Kiri: Info & Rincian Menu -->
         <div class="col-lg-7">
             <div class="card border-0 shadow-sm rounded-4 mb-4">
@@ -78,7 +91,7 @@
                         <tfoot class="table-light">
                             <tr>
                                 <th colspan="3" class="text-end">Total Pembayaran</th>
-                                <th class="text-end pe-4 text-danger fs-5">Rp {{ number_format($pesanan->total_harga, 0, ',', '.') }}</th>
+                                <th class="text-end pe-4 text-danger fs-5 tabular-nums">Rp {{ number_format($pesanan->total_harga, 0, ',', '.') }}</th>
                             </tr>
                         </tfoot>
                     </table>
@@ -98,10 +111,13 @@
 
                 <div class="bg-light rounded-3 p-3 mb-3 small">
                     <div class="fw-bold text-dark mb-1">Rekening Tujuan Transfer:</div>
-                    <div>Bank BRI / BCA: <strong>1234-5678-9012</strong></div>
+                    <div>Bank BRI / BCA: <strong class="tabular-nums">1234-5678-9012</strong></div>
                     <div>Atas Nama: <strong>Dapur Ayam Geprek</strong></div>
+                    <button type="button" class="btn btn-sm btn-outline-danger mt-2 no-print" data-copy-text="123456789012">
+                        <i class="bi bi-copy me-1"></i> Salin Rekening
+                    </button>
                     <div class="mt-2 text-danger fw-bold">
-                        Nominal Transfer: Rp {{ number_format($pesanan->total_harga, 0, ',', '.') }}
+                        Nominal Transfer: Rp <span class="tabular-nums">{{ number_format($pesanan->total_harga, 0, ',', '.') }}</span>
                     </div>
                 </div>
 
@@ -119,14 +135,15 @@
                 @endif
 
                 @if ($pesanan->status_pesanan !== 'Dibatalkan' && (!$pesanan->pembayaran || $pesanan->pembayaran->status_verifikasi !== 'Terverifikasi'))
-                    <form action="{{ route('pelanggan.pembayaran.upload', $pesanan->id_pesanan) }}" method="POST" enctype="multipart/form-data">
+                    <form action="{{ route('pelanggan.pembayaran.upload', $pesanan->id_pesanan) }}" method="POST" enctype="multipart/form-data" class="no-print">
                         @csrf
                         <div class="mb-3">
                             <label class="form-label fw-semibold small">
                                 {{ $pesanan->pembayaran ? 'Unggah Ulang Bukti Transfer' : 'Unggah Bukti Transfer' }} <span class="text-danger">*</span>
                             </label>
-                            <input type="file" name="bukti_transfer" accept="image/*"
+                            <input type="file" name="bukti_transfer" accept="image/*" data-image-preview="paymentProofPreview"
                                    class="form-control @error('bukti_transfer') is-invalid @enderror" required>
+                            <img id="paymentProofPreview" class="d-none mt-3 rounded-3 border object-fit-cover w-100" src="" alt="Pratinjau bukti transfer" style="max-height: 220px;">
                             <small class="text-muted">Format JPG/PNG/WEBP, maksimal 2 MB.</small>
                             @error('bukti_transfer')
                                 <div class="invalid-feedback">{{ $message }}</div>

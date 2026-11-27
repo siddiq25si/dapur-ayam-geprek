@@ -83,6 +83,7 @@
                         <div class="col-md-6">
                             <label class="form-label fw-semibold small">Pilih Banyak Foto Sekaligus <span class="text-danger">*</span></label>
                             <input type="file" name="foto_galeri[]" accept="image/*" multiple required
+                                   data-gallery-preview="galleryUploadPreview" data-gallery-count="#galleryUploadCount"
                                    class="form-control @error('foto_galeri') is-invalid @enderror @error('foto_galeri.*') is-invalid @enderror">
                             <div class="form-text">Tahan tombol <strong>Ctrl</strong> untuk memilih banyak gambar (JPG/PNG/WEBP, maks. 2 MB/foto).</div>
                             @error('foto_galeri')
@@ -93,6 +94,11 @@
                             @enderror
                         </div>
                     </div>
+                    <div class="d-flex align-items-center justify-content-between mt-3 mb-2">
+                        <span class="small fw-semibold text-muted">Pratinjau pilihan</span>
+                        <span id="galleryUploadCount" class="badge rounded-pill bg-danger-subtle text-danger">0 foto dipilih</span>
+                    </div>
+                    <div id="galleryUploadPreview" class="row g-2 mb-3" aria-live="polite"></div>
                     <div class="mt-3 text-end">
                         <button type="submit" class="btn btn-dark px-4">
                             <i class="bi bi-cloud-arrow-up me-1"></i> Unggah Banyak Foto

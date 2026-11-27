@@ -35,16 +35,20 @@
             <div class="d-flex justify-content-between align-items-center mb-3 pt-2 border-top">
                 <div>
                     <small class="text-muted d-block">Harga / Porsi</small>
-                    <span class="fs-5 fw-bold text-danger">Rp {{ number_format($menu->harga, 0, ',', '.') }}</span>
+                    <span class="fs-5 fw-bold text-danger tabular-nums">Rp {{ number_format($menu->harga, 0, ',', '.') }}</span>
                 </div>
                 <small class="text-muted">{{ $menu->stok_porsi }} porsi tersedia</small>
             </div>
 
             @if ($menu->status_menu === 'Tersedia' && $menu->stok_porsi > 0)
-                <form action="{{ route('keranjang.tambah', $menu->id_menu) }}" method="POST" class="d-flex gap-2 mt-auto">
+                <form action="{{ route('keranjang.tambah', $menu->id_menu) }}" method="POST" class="d-flex gap-2 mt-auto align-items-center">
                     @csrf
-                    <input type="number" name="jumlah" value="1" min="1" max="{{ $menu->stok_porsi }}"
-                           class="form-control text-center" style="width: 75px;" aria-label="Jumlah porsi">
+                    <div class="qty-stepper" aria-label="Pilih jumlah porsi">
+                        <button type="button" data-step="down" aria-label="Kurangi jumlah">−</button>
+                        <input type="number" name="jumlah" value="1" min="1" max="{{ $menu->stok_porsi }}"
+                               data-quantity-input class="form-control" aria-label="Jumlah porsi">
+                        <button type="button" data-step="up" aria-label="Tambah jumlah">+</button>
+                    </div>
                     <button type="submit" class="btn btn-danger w-100 fw-semibold rounded-3">
                         <i class="bi bi-cart-plus me-1"></i> Pesan Menu
                     </button>

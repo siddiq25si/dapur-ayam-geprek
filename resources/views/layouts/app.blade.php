@@ -4,9 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title', 'Dapur Ayam Geprek') - Katering Ayam Geprek</title>
+    <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
     <style>
@@ -17,12 +18,12 @@
             --ink: #20232b;
             --muted: #727783;
             --surface: #fff;
-            --page: #faf9f7;
+            --page: #fffbf7;
             --ease-out: cubic-bezier(.2, .75, .25, 1);
         }
         html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
         body {
-            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-family: 'Inter', sans-serif;
             color: var(--ink);
             background: var(--page);
             overflow-x: hidden;
@@ -30,6 +31,13 @@
             flex-direction: column;
             min-height: 100vh;
         }
+        h1, h2, h3, h4, h5, h6, .btn, .navbar-brand { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; }
+        .tabular-nums { font-variant-numeric: tabular-nums; }
+        ::selection { color: #7f1d1d; background: #ffe1d4; }
+        * { scrollbar-width: thin; scrollbar-color: #d7b8a9 transparent; }
+        *::-webkit-scrollbar { width: 8px; height: 8px; }
+        *::-webkit-scrollbar-thumb { border-radius: 99px; background: #d7b8a9; }
+        *::-webkit-scrollbar-track { background: transparent; }
         main { flex: 1; }
         img { max-width: 100%; }
         .min-vh-75 { min-height: 75vh; }
@@ -46,6 +54,7 @@
         .menu-card-image { aspect-ratio: 4 / 3; overflow: hidden; }
         .menu-card-image > img { transition: transform .6s var(--ease-out); }
         .menu-card:hover .menu-card-image > img { transform: scale(1.055); }
+        .table { font-variant-numeric: tabular-nums; }
         .table > :not(caption) > * > * { padding-top: .9rem; padding-bottom: .9rem; }
         .empty-state { text-align: center; padding: 3.5rem 1.5rem; border: 1px dashed #ded9d3; border-radius: 1.25rem; background: #fff; }
         .empty-state > i { color: var(--brand-red); font-size: 2.7rem; }
@@ -69,6 +78,56 @@
         .footer-copy { max-width: 430px; line-height: 1.8; }
         .footer-links a { color: rgba(255,255,255,.62); text-decoration: none; transition: color .2s ease; }
         .footer-links a:hover { color: #fff; }
+        #readingProgress { position: fixed; z-index: 1200; top: 0; left: 0; width: 100%; height: 3px; transform: scaleX(0); transform-origin: left center; background: linear-gradient(90deg, var(--brand-red), var(--brand-orange)); pointer-events: none; }
+        .floating-action { position: fixed; z-index: 1030; right: 1.25rem; bottom: 1.25rem; display: grid; width: 3.25rem; height: 3.25rem; place-items: center; border: 0; border-radius: 50%; color: #fff; box-shadow: 0 .75rem 1.8rem rgba(20,30,20,.24); }
+        .floating-whatsapp { right: 1.25rem; bottom: 1.25rem; background: #19a85a; text-decoration: none; font-size: 1.65rem; }
+        .floating-whatsapp::before { content: ''; position: absolute; inset: -5px; border: 2px solid rgba(25,168,90,.5); border-radius: inherit; animation: wa-pulse 2.2s ease-out infinite; }
+        .floating-whatsapp::after { content: attr(data-tooltip); position: absolute; right: calc(100% + .8rem); padding: .5rem .75rem; border-radius: .65rem; background: #20232b; color: #fff; font: 600 .75rem 'Inter',sans-serif; white-space: nowrap; opacity: 0; transform: translateX(5px); transition: opacity .2s ease, transform .2s ease; pointer-events: none; }
+        .floating-whatsapp:hover::after, .floating-whatsapp:focus-visible::after { opacity: 1; transform: none; }
+        .back-to-top { right: 1.25rem; bottom: 5.2rem; background: #fff; color: var(--brand-red); opacity: 0; visibility: hidden; transform: translateY(8px); transition: opacity .2s ease, visibility .2s ease, transform .2s ease; }
+        .back-to-top.is-visible { opacity: 1; visibility: visible; transform: none; }
+        @keyframes wa-pulse { 0% { transform: scale(.9); opacity: .8; } 100% { transform: scale(1.35); opacity: 0; } }
+        .qty-stepper { display: inline-flex; align-items: center; gap: .25rem; padding: .25rem; border: 1px solid #e8e2dd; border-radius: 999px; background: #fff; }
+        .qty-stepper button { width: 2rem; height: 2rem; border: 0; border-radius: 50%; background: #fff1eb; color: var(--brand-red); transition: transform .18s ease, background .18s ease; }
+        .qty-stepper button:active { transform: scale(.9); background: #ffe2d6; }
+        .qty-stepper input { width: 2.4rem; min-height: 2rem; padding: 0; border: 0; text-align: center; font-weight: 700; font-variant-numeric: tabular-nums; }
+        .qty-stepper input:focus { outline: 0; box-shadow: none; }
+        .qty-stepper input::-webkit-inner-spin-button, .qty-stepper input::-webkit-outer-spin-button { appearance: none; margin: 0; }
+        .qty-stepper input { -moz-appearance: textfield; }
+        .sticky-summary { position: sticky; top: 90px; }
+        .app-swal-popup { border-radius: 1.25rem !important; font-family: 'Inter', sans-serif; }
+        .app-swal-popup .swal2-title { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .swal2-timer-progress-bar { background: var(--brand-orange) !important; }
+        .order-timeline { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 0; list-style: none; }
+        .order-timeline-step { position: relative; display: flex; flex-direction: column; align-items: center; gap: .55rem; text-align: center; }
+        .order-timeline-step:not(:last-child)::after { content: ''; position: absolute; z-index: 0; top: 1rem; left: calc(50% + 1rem); width: calc(100% - 2rem); height: 2px; background: #e6e2de; }
+        .order-timeline-marker { z-index: 1; display: grid; width: 2rem; height: 2rem; place-items: center; border: 2px solid #e6e2de; border-radius: 50%; background: #fff; color: #858994; font-size: .75rem; font-weight: 700; }
+        .order-timeline-label { max-width: 8rem; color: #858994; font-size: .7rem; font-weight: 600; line-height: 1.35; }
+        .order-timeline-step.is-complete .order-timeline-marker, .order-timeline-step.is-current .order-timeline-marker { border-color: var(--brand-red); background: var(--brand-red); color: #fff; }
+        .order-timeline-step.is-complete:not(:last-child)::after { background: var(--brand-red); }
+        .order-timeline-step.is-current .order-timeline-label { color: var(--brand-red); }
+        .order-cancelled { padding: .85rem 1rem; border-radius: .85rem; background: #fff0ef; color: #a61f1f; font-weight: 600; }
+        .gallery-lightbox-image { max-height: 72vh; transform: scale(1); transition: transform .28s var(--ease-out), opacity .28s ease; }
+        .gallery-lightbox-image.is-zooming { transform: scale(.96); opacity: .65; }
+        .gallery-lightbox-nav { position: absolute; z-index: 2; top: 50%; transform: translateY(-50%); }
+        .gallery-lightbox-prev { left: .75rem; }
+        .gallery-lightbox-next { right: .75rem; }
+        .preview-tile { height: 100%; overflow: hidden; border: 1px solid #e8e2dd; border-radius: .8rem; background: #fff; }
+        .preview-tile img { display: block; width: 100%; height: 110px; object-fit: cover; }
+        .preview-tile-caption { padding: .5rem; overflow-wrap: anywhere; color: #626672; font-size: .7rem; }
+        .status-pill { display: inline-flex; align-items: center; gap: .4rem; border-radius: 999px; }
+        .status-pill::before { content: ''; width: .42rem; height: .42rem; border-radius: 50%; background: currentColor; }
+        .customer-avatar { display: inline-grid; flex: 0 0 2.25rem; width: 2.25rem; height: 2.25rem; place-items: center; border-radius: 50%; background: #fff0e8; color: #a82721; font-size: .76rem; font-weight: 800; }
+        @media print {
+            body { background: #fff !important; color: #111 !important; font: 12pt 'Inter', sans-serif !important; }
+            nav, footer, .site-footer, .floating-action, #readingProgress, .no-print, .btn, .alert { display: none !important; }
+            main, .container, .card, .card-body { width: 100% !important; max-width: none !important; margin: 0 !important; padding: .4rem !important; border: 0 !important; box-shadow: none !important; }
+            .row { display: block !important; }
+            .col-lg-7, .col-lg-5 { width: 100% !important; }
+            .table-responsive { overflow: visible !important; }
+            .table { min-width: 0 !important; }
+            a { color: #111 !important; text-decoration: none !important; }
+        }
 
         /* Landing page */
         .hero-section {
@@ -133,6 +192,10 @@
             .hero-float-bottom { right: -.25rem; bottom: 2rem; }
             .hero-float-card { padding: .65rem .75rem; }
             .gallery-overlay { opacity: 1; }
+            .sticky-summary { position: static; }
+            .floating-action { right: .85rem; }
+            .order-timeline-label { font-size: .62rem; }
+            .order-timeline-step:not(:last-child)::after { left: calc(50% + .85rem); width: calc(100% - 1.7rem); }
         }
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
@@ -141,10 +204,15 @@
     </style>
 </head>
 <body>
+    @php
+        $layoutSettings = $pengaturan ?? null;
+        $supportNumber = preg_replace('/\D+/', '', $layoutSettings->no_whatsapp ?? '6281234567890');
+    @endphp
+    <div id="readingProgress" aria-hidden="true"></div>
     @include('layouts.partials.navbar')
 
     <main>
-        @if (session('success') || session('error') || $errors->any())
+        @if ($errors->any())
             <div class="container pt-3">
                 <x-alert />
             </div>
@@ -155,49 +223,14 @@
 
     @include('layouts.partials.footer')
 
+    <a class="floating-action floating-whatsapp" href="https://wa.me/{{ $supportNumber }}?text={{ rawurlencode('Halo, saya ingin konsultasi katering.') }}" target="_blank" rel="noopener noreferrer" data-tooltip="Konsultasi Katering?" aria-label="Konsultasi katering melalui WhatsApp">
+        <i class="bi bi-whatsapp" aria-hidden="true"></i>
+    </a>
+    <button class="floating-action back-to-top" id="backToTop" type="button" aria-label="Kembali ke atas">
+        <i class="bi bi-arrow-up" aria-hidden="true"></i>
+    </button>
+
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-    <script>
-        (() => {
-            const revealItems = document.querySelectorAll('[data-reveal]');
-            if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-                document.documentElement.classList.add('has-reveal');
-                const observer = new IntersectionObserver((entries, currentObserver) => {
-                    entries.forEach((entry) => {
-                        if (entry.isIntersecting) {
-                            entry.target.classList.add('is-visible');
-                            currentObserver.unobserve(entry.target);
-                        }
-                    });
-                }, { threshold: 0.12 });
-                revealItems.forEach((item) => observer.observe(item));
-            }
-
-            const navbar = document.querySelector('.public-navbar');
-            if (navbar) {
-                const updateNavbar = () => navbar.classList.toggle('is-scrolled', window.scrollY > 12);
-                updateNavbar();
-                window.addEventListener('scroll', updateNavbar, { passive: true });
-            }
-
-            const lightbox = document.getElementById('galleryLightbox');
-            if (lightbox) {
-                document.querySelectorAll('[data-gallery-image]').forEach((trigger) => {
-                    trigger.addEventListener('click', () => {
-                        const image = document.getElementById('galleryLightboxImage');
-                        const title = document.getElementById('galleryLightboxTitle');
-                        image.src = trigger.dataset.galleryImage;
-                        image.alt = trigger.dataset.galleryTitle;
-                        title.textContent = trigger.dataset.galleryTitle;
-                    });
-                });
-            }
-
-            document.querySelectorAll('[data-confirm]').forEach((form) => {
-                form.addEventListener('submit', (event) => {
-                    if (!window.confirm(form.dataset.confirm)) event.preventDefault();
-                });
-            });
-        })();
-    </script>
+    @include('layouts.partials.ui-scripts')
 </body>
 </html>

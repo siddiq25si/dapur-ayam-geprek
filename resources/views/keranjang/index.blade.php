@@ -51,11 +51,15 @@
                                         </td>
                                         <td>Rp {{ number_format($item['harga'], 0, ',', '.') }}</td>
                                         <td>
-                                            <form action="{{ route('keranjang.update', $id) }}" method="POST" class="d-flex gap-1">
+                                            <form action="{{ route('keranjang.update', $id) }}" method="POST" class="d-flex gap-2 align-items-center">
                                                 @csrf
                                                 @method('PATCH')
-                                                <input type="number" name="jumlah" value="{{ $item['jumlah'] }}" min="1"
-                                                       class="form-control form-control-sm text-center" style="width: 70px;">
+                                                <div class="qty-stepper" aria-label="Pilih jumlah porsi">
+                                                    <button type="button" data-step="down" aria-label="Kurangi jumlah">−</button>
+                                                    <input type="number" name="jumlah" value="{{ $item['jumlah'] }}" min="1"
+                                                           data-quantity-input class="form-control form-control-sm" aria-label="Jumlah porsi">
+                                                    <button type="button" data-step="up" aria-label="Tambah jumlah">+</button>
+                                                </div>
                                                 <button type="submit" class="btn btn-sm btn-outline-dark" title="Perbarui Jumlah">
                                                     <i class="bi bi-check-lg"></i>
                                                 </button>
@@ -83,7 +87,7 @@
 
             <!-- Ringkasan Pesanan -->
             <div class="col-lg-4">
-                <div class="card border-0 shadow-sm rounded-4 p-4">
+                <div class="card border-0 shadow-sm rounded-4 p-4 sticky-summary">
                     <h5 class="fw-bold mb-3">Ringkasan Pesanan</h5>
                     <div class="d-flex justify-content-between mb-2">
                         <span class="text-muted">Total Jenis Menu</span>
@@ -96,7 +100,7 @@
                     <hr>
                     <div class="d-flex justify-content-between align-items-center mb-4">
                         <span class="fw-bold fs-6">Total Pembayaran</span>
-                        <span class="fw-bold fs-4 text-danger">Rp {{ number_format($totalHarga, 0, ',', '.') }}</span>
+                        <span class="fw-bold fs-4 text-danger tabular-nums">Rp {{ number_format($totalHarga, 0, ',', '.') }}</span>
                     </div>
 
                     <a href="{{ route('checkout.index') }}" class="btn btn-danger btn-lg w-100 fw-bold">

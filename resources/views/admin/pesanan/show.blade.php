@@ -5,12 +5,23 @@
 
 @section('content')
 <div class="mb-3">
-    <a href="{{ route('admin.pesanan.index') }}" class="btn btn-outline-secondary btn-sm">
+    <a href="{{ route('admin.pesanan.index') }}" class="btn btn-outline-secondary btn-sm no-print">
         <i class="bi bi-arrow-left me-1"></i> Kembali ke Daftar Pesanan
     </a>
+    <button type="button" class="btn btn-outline-dark btn-sm ms-2 no-print" onclick="window.print()">
+        <i class="bi bi-printer me-1"></i> Cetak Nota
+    </button>
 </div>
 
 <div class="row g-4">
+    <div class="col-12 d-none d-print-block">
+        <h1 class="h3 fw-bold">Dapur Ayam Geprek</h1>
+        <p class="mb-1">Nota Pesanan #{{ $pesanan->id_pesanan }} · {{ \Carbon\Carbon::parse($pesanan->tanggal_pengantaran)->locale('id')->translatedFormat('d M Y, H:i') }} WIB</p>
+        <hr>
+    </div>
+    <div class="col-12">
+        <x-order-timeline :status="$pesanan->status_pesanan" />
+    </div>
     {{-- Kolom Kiri: Info Pesanan & Rincian Item --}}
     <div class="col-lg-8">
         <div class="card border-0 shadow-sm mb-4">
@@ -77,7 +88,7 @@
 
     {{-- Kolom Kanan: Update Status & Verifikasi Bukti Transfer --}}
     <div class="col-lg-4">
-        <div class="card border-0 shadow-sm mb-4">
+        <div class="card border-0 shadow-sm mb-4 no-print">
             <div class="card-header bg-white py-3">
                 <h6 class="fw-bold mb-0">Update Status Pesanan</h6>
             </div>
@@ -102,7 +113,7 @@
             </div>
         </div>
 
-        <div class="card border-0 shadow-sm">
+        <div class="card border-0 shadow-sm no-print">
             <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
                 <h6 class="fw-bold mb-0">Bukti Pembayaran</h6>
                 @if ($pesanan->pembayaran)
@@ -120,10 +131,10 @@
                         <span>{{ \Carbon\Carbon::parse($pesanan->pembayaran->tanggal_bayar)->locale('id')->translatedFormat('d M Y, H:i') }}</span>
                     </div>
 
-                    <a href="{{ asset('storage/' . $pesanan->pembayaran->bukti_transfer) }}" target="_blank" rel="noopener noreferrer" class="d-block mb-3">
+                    <button type="button" class="btn p-0 border-0 bg-transparent d-block mb-3 w-100 no-print" data-bs-toggle="modal" data-bs-target="#paymentProofModal">
                         <img src="{{ asset('storage/' . $pesanan->pembayaran->bukti_transfer) }}"
                              alt="Bukti Transfer" class="img-fluid rounded border w-100" style="max-height: 260px; object-fit: cover;">
-                    </a>
+                    </button>
 
                     <div class="d-flex gap-2">
                         <form action="{{ route('admin.pembayaran.verifikasi', $pesanan->pembayaran->id_pembayaran) }}" method="POST" class="w-50" data-confirm="Terima bukti pembayaran ini?">
@@ -153,4 +164,26 @@
         </div>
     </div>
 </div>
+
+@if ($pesanan->pembayaran)
+    <div class="modal fade no-print" id="paymentProofModal" tabindex="-1" aria-labelledby="paymentProofModalTitle" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content border-0 rounded-4 overflow-hidden">
+                <div class="modal-header">
+                    <h2 class="modal-title fs-6 fw-bold" id="paymentProofModalTitle">Pratinjau Bukti Pembayaran</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+                </div>
+                <div class="modal-body text-center bg-light">
+                    <img src="{{ asset('storage/' . $pesanan->pembayaran->bukti_transfer) }}" alt="Bukti pembayaran pesanan" class="img-fluid rounded-3">
+                </div>
+                <div class="modal-footer">
+                    <a href="{{ asset('storage/' . $pesanan->pembayaran->bukti_transfer) }}" target="_blank" rel="noopener noreferrer" class="btn btn-outline-danger">
+                        <i class="bi bi-box-arrow-up-right me-1"></i> Buka di Tab Baru
+                    </a>
+                    <button type="button" class="btn btn-light border" data-bs-dismiss="modal">Tutup</button>
+                </div>
+            </div>
+        </div>
+    </div>
+@endif
 @endsection

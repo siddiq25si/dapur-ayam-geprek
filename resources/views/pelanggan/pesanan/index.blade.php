@@ -46,7 +46,7 @@
                                     <small class="text-danger">+{{ $item->detailPesanan->count() - 2 }} menu lainnya</small>
                                 @endif
                             </td>
-                            <td class="fw-bold text-danger">Rp {{ number_format($item->total_harga, 0, ',', '.') }}</td>
+                            <td class="fw-bold text-danger tabular-nums">Rp {{ number_format($item->total_harga, 0, ',', '.') }}</td>
                             <td>
                                 @if ($item->pembayaran)
                                     <x-status-badge :status="$item->pembayaran->status_verifikasi" />

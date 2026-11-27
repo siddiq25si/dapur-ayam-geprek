@@ -11,7 +11,7 @@
             <div class="card-body d-flex align-items-center justify-content-between">
                 <div>
                     <div class="text-muted small fw-semibold">Total Katalog Menu</div>
-                    <h3 class="fw-bold mb-0 mt-1">{{ $totalMenu }}</h3>
+                    <h3 class="fw-bold mb-0 mt-1 tabular-nums">{{ $totalMenu }}</h3>
                 </div>
                 <div class="bg-danger-subtle text-danger rounded-3 p-3 fs-4">
                     <i class="bi bi-book"></i>
@@ -25,7 +25,7 @@
             <div class="card-body d-flex align-items-center justify-content-between">
                 <div>
                     <div class="text-muted small fw-semibold">Total Pelanggan</div>
-                    <h3 class="fw-bold mb-0 mt-1">{{ $totalPelanggan }}</h3>
+                    <h3 class="fw-bold mb-0 mt-1 tabular-nums">{{ $totalPelanggan }}</h3>
                 </div>
                 <div class="bg-primary-subtle text-primary rounded-3 p-3 fs-4">
                     <i class="bi bi-people"></i>
@@ -39,7 +39,7 @@
             <div class="card-body d-flex align-items-center justify-content-between">
                 <div>
                     <div class="text-muted small fw-semibold">Perlu Verifikasi Bayar</div>
-                    <h3 class="fw-bold mb-0 mt-1 text-warning">{{ $menungguVerifikasi }}</h3>
+                    <h3 class="fw-bold mb-0 mt-1 text-warning tabular-nums">{{ $menungguVerifikasi }}</h3>
                 </div>
                 <div class="bg-warning-subtle text-warning rounded-3 p-3 fs-4">
                     <i class="bi bi-receipt"></i>
@@ -53,7 +53,7 @@
             <div class="card-body d-flex align-items-center justify-content-between">
                 <div>
                     <div class="text-muted small fw-semibold">Pendapatan Selesai</div>
-                    <h4 class="fw-bold mb-0 mt-1 text-success">Rp {{ number_format($totalPendapatan, 0, ',', '.') }}</h4>
+                    <h4 class="fw-bold mb-0 mt-1 text-success tabular-nums">Rp {{ number_format($totalPendapatan, 0, ',', '.') }}</h4>
                 </div>
                 <div class="bg-success-subtle text-success rounded-3 p-3 fs-4">
                     <i class="bi bi-cash-stack"></i>
@@ -88,7 +88,7 @@
                             <td class="ps-4 fw-semibold">#ORD-{{ $pesanan->id_pesanan }}</td>
                             <td>{{ $pesanan->pelanggan->user->nama ?? '-' }}</td>
                             <td>{{ \Carbon\Carbon::parse($pesanan->tanggal_pengantaran)->locale('id')->translatedFormat('d M Y H:i') }}</td>
-                            <td class="fw-semibold">Rp {{ number_format($pesanan->total_harga, 0, ',', '.') }}</td>
+                            <td class="fw-semibold tabular-nums">Rp {{ number_format($pesanan->total_harga, 0, ',', '.') }}</td>
                             <td><x-status-badge :status="$pesanan->status_pesanan" /></td>
                             <td>
                                 @if ($pesanan->pembayaran)

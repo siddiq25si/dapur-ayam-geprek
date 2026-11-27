@@ -66,7 +66,7 @@
 
             <!-- Ringkasan Order -->
             <div class="col-lg-5">
-                <div class="card border-0 shadow-sm rounded-4 p-4">
+                <div class="card border-0 shadow-sm rounded-4 p-4 sticky-summary">
                     <h5 class="fw-bold mb-3">Ringkasan Pesanan</h5>
 
                     <ul class="list-group list-group-flush mb-3">
@@ -85,12 +85,17 @@
 
                     <div class="d-flex justify-content-between align-items-center pt-2 border-top mb-4">
                         <span class="fw-bold">Total Pembayaran</span>
-                        <span class="fw-bold fs-4 text-danger">Rp {{ number_format($totalHarga, 0, ',', '.') }}</span>
+                        <span class="fw-bold fs-4 text-danger tabular-nums">Rp {{ number_format($totalHarga, 0, ',', '.') }}</span>
                     </div>
 
                     <div class="alert alert-warning small border-0 mb-3">
-                        <i class="bi bi-info-circle-fill me-1"></i>
-                        Setelah membuat pesanan, Anda dapat langsung mengunggah bukti transfer pada halaman detail pesanan.
+                        <div class="fw-semibold mb-1"><i class="bi bi-bank me-1"></i> Rekening tujuan transfer</div>
+                        <div>Bank BRI / BCA: <strong class="tabular-nums">1234-5678-9012</strong></div>
+                        <div>Atas Nama: <strong>Dapur Ayam Geprek</strong></div>
+                        <button type="button" class="btn btn-sm btn-outline-danger mt-2" data-copy-text="123456789012">
+                            <i class="bi bi-copy me-1"></i> Salin Rekening
+                        </button>
+                        <div class="mt-2"><i class="bi bi-info-circle-fill me-1"></i> Setelah membuat pesanan, unggah bukti transfer pada halaman detail pesanan.</div>
                     </div>
 
                     <button type="submit" class="btn btn-danger btn-lg w-100 fw-bold">
