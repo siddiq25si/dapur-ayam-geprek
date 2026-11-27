@@ -7,7 +7,7 @@
 <!-- Kartu Statistik -->
 <div class="row g-3 mb-4">
     <div class="col-sm-6 col-xl-3">
-        <div class="card border-0 shadow-sm h-100">
+        <div class="card border-0 shadow-sm h-100 admin-stat-card">
             <div class="card-body d-flex align-items-center justify-content-between">
                 <div>
                     <div class="text-muted small fw-semibold">Total Katalog Menu</div>
@@ -21,7 +21,7 @@
     </div>
 
     <div class="col-sm-6 col-xl-3">
-        <div class="card border-0 shadow-sm h-100">
+        <div class="card border-0 shadow-sm h-100 admin-stat-card">
             <div class="card-body d-flex align-items-center justify-content-between">
                 <div>
                     <div class="text-muted small fw-semibold">Total Pelanggan</div>
@@ -35,7 +35,7 @@
     </div>
 
     <div class="col-sm-6 col-xl-3">
-        <div class="card border-0 shadow-sm h-100">
+        <div class="card border-0 shadow-sm h-100 admin-stat-card">
             <div class="card-body d-flex align-items-center justify-content-between">
                 <div>
                     <div class="text-muted small fw-semibold">Perlu Verifikasi Bayar</div>
@@ -49,7 +49,7 @@
     </div>
 
     <div class="col-sm-6 col-xl-3">
-        <div class="card border-0 shadow-sm h-100">
+        <div class="card border-0 shadow-sm h-100 admin-stat-card">
             <div class="card-body d-flex align-items-center justify-content-between">
                 <div>
                     <div class="text-muted small fw-semibold">Pendapatan Selesai</div>
@@ -87,13 +87,15 @@
                         <tr>
                             <td class="ps-4 fw-semibold">#ORD-{{ $pesanan->id_pesanan }}</td>
                             <td>{{ $pesanan->pelanggan->user->nama ?? '-' }}</td>
-                            <td>{{ \Carbon\Carbon::parse($pesanan->tanggal_pengantaran)->format('d M Y H:i') }}</td>
+                            <td>{{ \Carbon\Carbon::parse($pesanan->tanggal_pengantaran)->locale('id')->translatedFormat('d M Y H:i') }}</td>
                             <td class="fw-semibold">Rp {{ number_format($pesanan->total_harga, 0, ',', '.') }}</td>
-                            <td><span class="badge bg-info text-dark">{{ $pesanan->status_pesanan }}</span></td>
+                            <td><x-status-badge :status="$pesanan->status_pesanan" /></td>
                             <td>
-                                <span class="badge bg-warning text-dark">
-                                    {{ $pesanan->pembayaran->status_verifikasi ?? 'Belum Bayar' }}
-                                </span>
+                                @if ($pesanan->pembayaran)
+                                    <x-status-badge :status="$pesanan->pembayaran->status_verifikasi" />
+                                @else
+                                    <span class="badge bg-secondary-subtle text-secondary">Belum Bayar</span>
+                                @endif
                             </td>
                         </tr>
                     @empty

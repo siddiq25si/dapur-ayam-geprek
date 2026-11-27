@@ -4,36 +4,50 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Daftar Akun - Dapur Ayam Geprek</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
     <style>
         body {
-            background-color: #f8f9fa;
+            background: radial-gradient(circle at 8% 12%, rgba(244,119,33,.12), transparent 25%), #f7f5f2;
             min-height: 100vh;
-            display: flex;
-            align-items: center;
+            font-family: 'Plus Jakarta Sans', sans-serif;
         }
+        .container { min-height: 100vh; display: flex; align-items: center; }
         .auth-card {
             border: none;
-            border-radius: 1rem;
+            border-radius: 1.5rem;
             overflow: hidden;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            box-shadow: 0 1.5rem 4rem rgba(51, 30, 21, .14);
         }
         .brand-panel {
-            background: linear-gradient(135deg, #b91c1c 0%, #dc2626 60%, #ea580c 100%);
+            position: relative;
+            overflow: hidden;
+            background: radial-gradient(circle at 90% 15%, rgba(255,194,111,.3), transparent 35%), linear-gradient(145deg, #481414, #a32220 62%, #e35b2d);
             color: #fff;
         }
+        .brand-panel::after { content: ''; position: absolute; width: 240px; height: 240px; right: -120px; bottom: -130px; border: 1px solid rgba(255,255,255,.2); border-radius: 50%; box-shadow: 0 0 0 30px rgba(255,255,255,.04), 0 0 0 60px rgba(255,255,255,.03); }
+        .brand-panel > * { position: relative; z-index: 1; }
         .btn-geprek {
-            background-color: #dc2626;
-            border-color: #dc2626;
+            background-color: #c62828;
+            border-color: #c62828;
             color: #fff;
             font-weight: 600;
+            border-radius: .75rem;
+            transition: transform .2s ease, box-shadow .2s ease;
         }
         .btn-geprek:hover {
             background-color: #b91c1c;
             border-color: #b91c1c;
             color: #fff;
+            transform: translateY(-2px);
+            box-shadow: 0 .6rem 1.2rem rgba(198,40,40,.2);
         }
+        .form-control { min-height: 48px; border-radius: .75rem; border-color: #e4e6eb; }
+        .form-control:focus { border-color: #e89783; box-shadow: 0 0 0 .22rem rgba(198,40,40,.12); }
+        @media (max-width: 575.98px) { .container { padding: 2rem 1rem !important; } .brand-panel { min-height: 220px; } }
     </style>
 </head>
 <body>
@@ -139,5 +153,6 @@
         </div>
     </div>
 </div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

@@ -56,8 +56,8 @@
                                 <small class="text-muted">{{ $item->pelanggan->no_hp ?? '' }}</small>
                             </td>
                             <td>
-                                <div>{{ \Carbon\Carbon::parse($item->tanggal_pengantaran)->format('d M Y, H:i') }}</div>
-                                <small class="text-muted">Pesan: {{ \Carbon\Carbon::parse($item->tanggal_pesan)->format('d/m/Y') }}</small>
+                                <div>{{ \Carbon\Carbon::parse($item->tanggal_pengantaran)->locale('id')->translatedFormat('d M Y, H:i') }}</div>
+                                <small class="text-muted">Pesan: {{ \Carbon\Carbon::parse($item->tanggal_pesan)->locale('id')->translatedFormat('d M Y') }}</small>
                             </td>
                             <td class="fw-semibold text-danger">Rp {{ number_format($item->total_harga, 0, ',', '.') }}</td>
                             <td>
@@ -94,4 +94,4 @@
         </div>
     @endif
 </div>
-@endsectionS
+@endsection

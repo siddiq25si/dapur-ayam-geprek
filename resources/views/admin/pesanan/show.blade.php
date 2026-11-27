@@ -27,8 +27,8 @@
                     </div>
                     <div class="col-sm-6">
                         <div class="text-muted">Jadwal Pengantaran</div>
-                        <div class="fw-semibold fs-6">{{ \Carbon\Carbon::parse($pesanan->tanggal_pengantaran)->format('d M Y, H:i') }} WIB</div>
-                        <div class="text-muted">Dipesan: {{ \Carbon\Carbon::parse($pesanan->tanggal_pesan)->format('d M Y, H:i') }}</div>
+                        <div class="fw-semibold fs-6">{{ \Carbon\Carbon::parse($pesanan->tanggal_pengantaran)->locale('id')->translatedFormat('d M Y, H:i') }} WIB</div>
+                        <div class="text-muted">Dipesan: {{ \Carbon\Carbon::parse($pesanan->tanggal_pesan)->locale('id')->translatedFormat('d M Y, H:i') }}</div>
                     </div>
                     <div class="col-12">
                         <div class="text-muted">Alamat Pengantaran</div>
@@ -82,7 +82,7 @@
                 <h6 class="fw-bold mb-0">Update Status Pesanan</h6>
             </div>
             <div class="card-body">
-                <form action="{{ route('admin.pesanan.update-status', $pesanan->id_pesanan) }}" method="POST">
+                <form action="{{ route('admin.pesanan.update-status', $pesanan->id_pesanan) }}" method="POST" data-confirm-cancel>
                     @csrf
                     @method('PATCH')
                     <div class="mb-3">
@@ -117,16 +117,16 @@
                     </div>
                     <div class="small mb-3">
                         <span class="text-muted">Waktu Unggah:</span>
-                        <span>{{ \Carbon\Carbon::parse($pesanan->pembayaran->tanggal_bayar)->format('d M Y, H:i') }}</span>
+                        <span>{{ \Carbon\Carbon::parse($pesanan->pembayaran->tanggal_bayar)->locale('id')->translatedFormat('d M Y, H:i') }}</span>
                     </div>
 
-                    <a href="{{ asset('storage/' . $pesanan->pembayaran->bukti_transfer) }}" target="_blank" class="d-block mb-3">
+                    <a href="{{ asset('storage/' . $pesanan->pembayaran->bukti_transfer) }}" target="_blank" rel="noopener noreferrer" class="d-block mb-3">
                         <img src="{{ asset('storage/' . $pesanan->pembayaran->bukti_transfer) }}"
                              alt="Bukti Transfer" class="img-fluid rounded border w-100" style="max-height: 260px; object-fit: cover;">
                     </a>
 
                     <div class="d-flex gap-2">
-                        <form action="{{ route('admin.pembayaran.verifikasi', $pesanan->pembayaran->id_pembayaran) }}" method="POST" class="w-50">
+                        <form action="{{ route('admin.pembayaran.verifikasi', $pesanan->pembayaran->id_pembayaran) }}" method="POST" class="w-50" data-confirm="Terima bukti pembayaran ini?">
                             @csrf
                             @method('PATCH')
                             <input type="hidden" name="status_verifikasi" value="Terverifikasi">
@@ -134,7 +134,7 @@
                                 <i class="bi bi-check-lg me-1"></i> Terima
                             </button>
                         </form>
-                        <form action="{{ route('admin.pembayaran.verifikasi', $pesanan->pembayaran->id_pembayaran) }}" method="POST" class="w-50">
+                        <form action="{{ route('admin.pembayaran.verifikasi', $pesanan->pembayaran->id_pembayaran) }}" method="POST" class="w-50" data-confirm="Tolak bukti pembayaran ini?">
                             @csrf
                             @method('PATCH')
                             <input type="hidden" name="status_verifikasi" value="Ditolak">

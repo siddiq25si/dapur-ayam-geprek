@@ -4,12 +4,12 @@
 
 @section('content')
 <div class="container py-4">
-    <div class="d-flex justify-content-between align-items-center mb-4">
+    <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3 mb-4">
         <div>
             <h2 class="fw-bold mb-1">Keranjang Belanja</h2>
             <p class="text-muted small mb-0">Periksa kembali daftar menu dan jumlah porsi sebelum melakukan checkout.</p>
         </div>
-        <a href="{{ route('menu.katalog') }}" class="btn btn-outline-secondary">
+        <a href="{{ route('menu.katalog') }}" class="btn btn-outline-secondary align-self-start">
             <i class="bi bi-arrow-left me-1"></i> Lanjut Belanja
         </a>
     </div>
@@ -65,7 +65,7 @@
                                             Rp {{ number_format($item['harga'] * $item['jumlah'], 0, ',', '.') }}
                                         </td>
                                         <td class="text-end pe-4">
-                                            <form action="{{ route('keranjang.hapus', $id) }}" method="POST">
+                                            <form action="{{ route('keranjang.hapus', $id) }}" method="POST" data-confirm="Hapus {{ $item['nama_menu'] }} dari keranjang?">
                                                 @csrf
                                                 @method('DELETE')
                                                 <button type="submit" class="btn btn-sm btn-outline-danger" title="Hapus Item">

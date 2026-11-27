@@ -4,12 +4,12 @@
 
 @section('content')
 <div class="container py-4">
-    <div class="d-flex justify-content-between align-items-center mb-4">
+    <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3 mb-4">
         <div>
             <h2 class="fw-bold mb-1">Checkout Pemesanan Katering</h2>
             <p class="text-muted small mb-0">Lengkapi jadwal acara dan alamat pengantaran pesanan Anda.</p>
         </div>
-        <a href="{{ route('keranjang.index') }}" class="btn btn-outline-secondary">
+        <a href="{{ route('keranjang.index') }}" class="btn btn-outline-secondary align-self-start">
             <i class="bi bi-arrow-left me-1"></i> Kembali ke Keranjang
         </a>
     </div>

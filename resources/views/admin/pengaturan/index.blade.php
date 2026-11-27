@@ -115,7 +115,7 @@
                                         </small>
                                         <form action="{{ route('admin.pengaturan.galeri.hapus', $item->id_galeri) }}"
                                               method="POST"
-                                              onsubmit="return confirm('Hapus foto dokumentasi ini?')">
+                                              data-confirm="Hapus foto dokumentasi {{ $item->judul_foto }}?">
                                             @csrf
                                             @method('DELETE')
                                             <button type="submit" class="btn btn-sm btn-outline-danger py-0 px-2" title="Hapus Foto">

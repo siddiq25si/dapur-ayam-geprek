@@ -75,11 +75,10 @@
                                 @if ($item->foto)
                                     <img src="{{ asset('storage/' . $item->foto) }}"
                                          alt="{{ $item->nama_menu }}"
-                                         class="rounded border object-fit-cover"
-                                         style="width: 60px; height: 60px;">
+                                         class="admin-thumbnail border">
                                 @else
                                     <div class="rounded border bg-light d-flex align-items-center justify-content-center text-muted"
-                                         style="width: 60px; height: 60px;">
+                                         style="width: 3.75rem; height: 3.75rem; border-radius: .7rem;">
                                         <i class="bi bi-image fs-4"></i>
                                     </div>
                                 @endif
@@ -122,7 +121,7 @@
                                     </a>
                                     <form action="{{ route('admin.menu.destroy', $item->id_menu) }}"
                                           method="POST"
-                                          onsubmit="return confirm('Yakin ingin menghapus menu {{ $item->nama_menu }}?')">
+                                          data-confirm="Hapus menu {{ $item->nama_menu }}? Tindakan ini tidak dapat dibatalkan.">
                                         @csrf
                                         @method('DELETE')
                                         <button type="submit" class="btn btn-sm btn-danger" title="Hapus Menu">

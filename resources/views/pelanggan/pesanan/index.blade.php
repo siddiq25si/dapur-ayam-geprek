@@ -33,8 +33,8 @@
                         <tr>
                             <td class="ps-4 fw-bold text-dark">#{{ $item->id_pesanan }}</td>
                             <td>
-                                <div class="fw-semibold">{{ \Carbon\Carbon::parse($item->tanggal_pengantaran)->format('d M Y, H:i') }}</div>
-                                <small class="text-muted">Dipesan: {{ \Carbon\Carbon::parse($item->tanggal_pesan)->format('d/m/Y') }}</small>
+                                <div class="fw-semibold">{{ \Carbon\Carbon::parse($item->tanggal_pengantaran)->locale('id')->translatedFormat('d M Y, H:i') }}</div>
+                                <small class="text-muted">Dipesan: {{ \Carbon\Carbon::parse($item->tanggal_pesan)->locale('id')->translatedFormat('d M Y') }}</small>
                             </td>
                             <td>
                                 @foreach ($item->detailPesanan->take(2) as $detail)
@@ -65,9 +65,13 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="7" class="text-center py-5 text-muted">
-                                <i class="bi bi-bag-x fs-1 d-block mb-2"></i>
-                                Anda belum memiliki riwayat pesanan katering.
+                            <td colspan="7" class="p-3">
+                                <div class="empty-state">
+                                    <i class="bi bi-bag-x"></i>
+                                    <h3 class="h5 fw-bold mt-3">Belum ada riwayat pesanan</h3>
+                                    <p class="text-secondary">Pesanan katering Anda akan muncul di sini setelah checkout.</p>
+                                    <a href="{{ route('menu.katalog') }}" class="btn btn-danger rounded-pill px-4">Jelajahi Menu</a>
+                                </div>
                             </td>
                         </tr>
                     @endforelse
