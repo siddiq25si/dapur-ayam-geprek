@@ -3,37 +3,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@yield('title', 'Admin Dashboard') - Dapur Ayam Geprek</title>
+    <title>@yield('title', 'Dashboard Admin') - Dapur Ayam Geprek</title>
     @include('layouts.admin.css')
 </head>
-<body>
-    <!-- Partial Sidebar -->
+<body class="bg-light">
+    {{-- Sidebar Fixed Kiri --}}
     @include('layouts.admin.sidebar')
 
-    <div class="main-wrapper">
-        <!-- Partial Header -->
+    {{-- Pembungkus Konten Utama (Bergeser 260px ke kanan) --}}
+    <div class="main-wrapper d-flex flex-column min-vh-100" style="margin-left: 260px;">
+        {{-- Header Atas --}}
         @include('layouts.admin.header')
 
-        <!-- Konten Dinamis Halaman -->
+        {{-- Konten Utama --}}
         <main class="p-4 flex-grow-1">
-            @if (session('success'))
-                <div class="alert alert-success alert-dismissible fade show shadow-sm" role="alert">
-                    <i class="bi bi-check-circle-fill me-1"></i> {{ session('success') }}
-                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-                </div>
-            @endif
-
-            @if (session('error'))
-                <div class="alert alert-danger alert-dismissible fade show shadow-sm" role="alert">
-                    <i class="bi bi-exclamation-triangle-fill me-1"></i> {{ session('error') }}
-                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-                </div>
-            @endif
-
+            <x-alert />
             @yield('content')
         </main>
 
-        <!-- Partial Footer -->
+        {{-- Footer Bawah --}}
         @include('layouts.admin.footer')
     </div>
 

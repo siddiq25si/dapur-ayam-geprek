@@ -3,38 +3,30 @@
 <style>
     body {
         background-color: #f4f6f9;
-        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        overflow-x: hidden;
     }
     .sidebar-admin {
         width: 260px;
-        min-height: 100vh;
-        background: linear-gradient(180deg, #1f2937 0%, #111827 100%);
-        color: #f9fafb;
+        height: 100vh;
         position: fixed;
         top: 0;
         left: 0;
-        z-index: 1030;
+        background-color: #1e293b;
+        color: #fff;
+        z-index: 1040;
         transition: all 0.3s ease;
     }
     .sidebar-admin .nav-link {
-        color: #d1d5db;
+        color: #cbd5e1;
         border-radius: 0.5rem;
         padding: 0.65rem 1rem;
         margin-bottom: 0.25rem;
-        display: flex;
-        align-items: center;
-        gap: 0.65rem;
         font-weight: 500;
-        transition: all 0.2s;
     }
-    .sidebar-admin .nav-link:hover {
-        background-color: rgba(255, 255, 255, 0.08);
-        color: #fff;
-    }
+    .sidebar-admin .nav-link:hover,
     .sidebar-admin .nav-link.active {
-        background-color: #dc2626;
+        background-color: #dc3545;
         color: #fff;
-        box-shadow: 0 4px 12px rgba(220, 38, 38, 0.35);
     }
     .main-wrapper {
         margin-left: 260px;
