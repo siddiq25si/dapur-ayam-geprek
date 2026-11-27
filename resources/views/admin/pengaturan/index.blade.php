@@ -1,11 +1,12 @@
 @extends('layouts.admin.app')
 
 @section('title', 'Pengaturan Toko')
-@section('page-title', 'Pengaturan Profil & Operasional Toko')
+@section('page-title', 'Pengaturan Profil & Galeri Katering')
 
 @section('content')
-<div class="row">
-    <div class="col-lg-7">
+<div class="row g-4">
+    {{-- Kolom Kiri: Pengaturan Operasional Toko --}}
+    <div class="col-lg-5">
         <div class="card border-0 shadow-sm">
             <div class="card-header bg-white py-3">
                 <h6 class="fw-bold mb-0"><i class="bi bi-shop me-2 text-danger"></i>Informasi Operasional Katering</h6>
@@ -25,7 +26,7 @@
                     </div>
 
                     <div class="mb-3">
-                        <label class="form-label fw-semibold">Nomor WhatsApp Admin (Format Internasional 62...)</label>
+                        <label class="form-label fw-semibold">Nomor WhatsApp Admin (Format 62...)</label>
                         <input type="text" name="no_whatsapp" class="form-control @error('no_whatsapp') is-invalid @enderror"
                                value="{{ old('no_whatsapp', $pengaturan->no_whatsapp) }}" placeholder="Contoh: 6281234567890" required>
                         <div class="form-text">Digunakan untuk tombol konsultasi katering WhatsApp di halaman pelanggan.</div>
@@ -37,8 +38,8 @@
                     <div class="mb-4">
                         <label class="form-label fw-semibold">Status Sertifikasi Halal</label>
                         <select name="status_halal" class="form-select @error('status_halal') is-invalid @enderror">
-                            <option value="Tersertifikasi Halal" {{ old('status_halal', $pengaturan->status_halal) === 'Tersertifikasi Halal' ? 'selected' : '' }}>
-                                Tersertifikasi Halal
+                            <option value="Tersertifikasi Halal MUI" {{ old('status_halal', $pengaturan->status_halal) === 'Tersertifikasi Halal MUI' ? 'selected' : '' }}>
+                                Tersertifikasi Halal MUI
                             </option>
                             <option value="100% Bahan Halal" {{ old('status_halal', $pengaturan->status_halal) === '100% Bahan Halal' ? 'selected' : '' }}>
                                 100% Bahan Halal
@@ -56,6 +57,82 @@
                         <i class="bi bi-save me-1"></i> Simpan Pengaturan
                     </button>
                 </form>
+            </div>
+        </div>
+    </div>
+
+    {{-- Kolom Kanan: Multiple File Upload Galeri Katering --}}
+    <div class="col-lg-7">
+        <div class="card border-0 shadow-sm mb-4">
+            <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+                <h6 class="fw-bold mb-0"><i class="bi bi-images me-2 text-danger"></i>Galeri Dokumentasi Katering (Multiple Upload)</h6>
+                <span class="badge bg-secondary">{{ $galeris->count() }} Foto</span>
+            </div>
+            <div class="card-body">
+                <form action="{{ route('admin.pengaturan.galeri.upload') }}" method="POST" enctype="multipart/form-data" class="mb-4 pb-3 border-bottom">
+                    @csrf
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold small">Keterangan / Judul Acara (Opsional)</label>
+                            <input type="text" name="judul_foto" class="form-control @error('judul_foto') is-invalid @enderror"
+                                   value="{{ old('judul_foto') }}" placeholder="Contoh: Pesanan Rapat Kantor 100 Box">
+                            @error('judul_foto')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold small">Pilih Banyak Foto Sekaligus <span class="text-danger">*</span></label>
+                            <input type="file" name="foto_galeri[]" accept="image/*" multiple required
+                                   class="form-control @error('foto_galeri') is-invalid @enderror @error('foto_galeri.*') is-invalid @enderror">
+                            <div class="form-text">Tahan tombol <strong>Ctrl</strong> untuk memilih banyak gambar (JPG/PNG/WEBP, maks. 2 MB/foto).</div>
+                            @error('foto_galeri')
+                                <div class="invalid-feedback d-block">{{ $message }}</div>
+                            @enderror
+                            @error('foto_galeri.*')
+                                <div class="invalid-feedback d-block">{{ $message }}</div>
+                            @enderror
+                        </div>
+                    </div>
+                    <div class="mt-3 text-end">
+                        <button type="submit" class="btn btn-dark px-4">
+                            <i class="bi bi-cloud-arrow-up me-1"></i> Unggah Banyak Foto
+                        </button>
+                    </div>
+                </form>
+
+                {{-- Grid Daftar Foto Galeri --}}
+                @if ($galeris->count() > 0)
+                    <div class="row g-3">
+                        @foreach ($galeris as $item)
+                            <div class="col-6 col-md-4">
+                                <div class="border rounded-3 overflow-hidden bg-light h-100 d-flex flex-column">
+                                    <img src="{{ asset('storage/' . $item->file_foto) }}"
+                                         alt="{{ $item->judul_foto }}"
+                                         class="w-100 object-fit-cover" style="height: 130px;">
+                                    <div class="p-2 d-flex justify-content-between align-items-center gap-1 mt-auto bg-white">
+                                        <small class="text-truncate fw-semibold text-dark" title="{{ $item->judul_foto }}">
+                                            {{ $item->judul_foto }}
+                                        </small>
+                                        <form action="{{ route('admin.pengaturan.galeri.hapus', $item->id_galeri) }}"
+                                              method="POST"
+                                              onsubmit="return confirm('Hapus foto dokumentasi ini?')">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button type="submit" class="btn btn-sm btn-outline-danger py-0 px-2" title="Hapus Foto">
+                                                <i class="bi bi-trash"></i>
+                                            </button>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        @endforeach
+                    </div>
+                @else
+                    <div class="text-center text-muted py-4">
+                        <i class="bi bi-camera fs-2 d-block mb-1"></i>
+                        <small>Belum ada foto dokumentasi katering yang diunggah.</small>
+                    </div>
+                @endif
             </div>
         </div>
     </div>

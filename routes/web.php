@@ -62,4 +62,10 @@ Route::prefix('admin')->name('admin.')->middleware(['checkislogin', 'checkrole:a
     // Pengaturan Toko
     Route::get('/pengaturan', [AdminPengaturanController::class, 'index'])->name('pengaturan.index');
     Route::put('/pengaturan', [AdminPengaturanController::class, 'update'])->name('pengaturan.update');
+
+    // Pengaturan Toko & Galeri Katering (Multiple Upload)
+    Route::get('/pengaturan', [AdminPengaturanController::class, 'index'])->name('pengaturan.index');
+    Route::put('/pengaturan', [AdminPengaturanController::class, 'update'])->name('pengaturan.update');
+    Route::post('/pengaturan/galeri', [AdminPengaturanController::class, 'uploadGaleri'])->name('pengaturan.galeri.upload');
+    Route::delete('/pengaturan/galeri/{galeri}', [AdminPengaturanController::class, 'hapusGaleri'])->name('pengaturan.galeri.hapus');
 });

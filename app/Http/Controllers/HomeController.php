@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\GaleriKatering;
 use App\Models\Menu;
 use App\Models\PengaturanWeb;
 use Illuminate\Http\Request;
@@ -17,8 +18,9 @@ class HomeController extends Controller
             ->get();
 
         $pengaturan = PengaturanWeb::first();
+        $galeris = GaleriKatering::latest('id_galeri')->take(6)->get();
 
-        return view('home', compact('menuFavorit', 'pengaturan'));
+        return view('home', compact('menuFavorit', 'pengaturan', 'galeris'));
     }
 
     public function menu(Request $request)
