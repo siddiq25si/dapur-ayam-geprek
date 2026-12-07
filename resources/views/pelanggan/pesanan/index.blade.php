@@ -6,7 +6,7 @@
 <div class="container py-4">
     <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 mb-4">
         <div>
-            <h2 class="fw-bold mb-1">Riwayat Pesanan Saya</h2>
+            <h1 class="h2 fw-bold mb-1">Riwayat Pesanan Saya</h1>
             <p class="text-muted small mb-0">Pantau status verifikasi pembayaran dan proses pengantaran pesanan katering Anda.</p>
         </div>
         <a href="{{ route('menu.katalog') }}" class="btn btn-danger">

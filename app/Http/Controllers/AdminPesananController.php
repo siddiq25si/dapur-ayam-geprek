@@ -10,7 +10,7 @@ class AdminPesananController extends Controller
 {
     public function index(Request $request)
     {
-        $pesanans = Pesanan::with(['pelanggan.user', 'pembayaran'])
+        $pesanans = Pesanan::with(['pelanggan.user', 'pembayaran', 'detailPesanan.menu'])
             ->when($request->status, function ($query, $status) {
                 $query->where('status_pesanan', $status);
             })

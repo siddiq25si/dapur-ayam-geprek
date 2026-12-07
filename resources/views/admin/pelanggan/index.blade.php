@@ -8,7 +8,8 @@
     <div class="card-body">
         <form action="{{ route('admin.pelanggan.index') }}" method="GET" class="row g-2">
             <div class="col-md-9">
-                <input type="text" name="search" class="form-control"
+                <label for="customerSearch" class="form-label fw-semibold">Cari data pelanggan</label>
+                <input type="text" id="customerSearch" name="search" class="form-control"
                        placeholder="Cari nama pelanggan, email, nomor WhatsApp, atau alamat..."
                        value="{{ request('search') }}">
             </div>
@@ -58,7 +59,7 @@
                             <td>{{ $pelanggan->no_hp }}</td>
                             <td style="max-width: 280px;">{{ $pelanggan->alamat }}</td>
                             <td class="text-center pe-4">
-                                <span class="badge bg-danger-subtle text-danger border border-danger-subtle px-3 py-1">
+                                <span class="badge bg-danger-subtle text-danger-emphasis border border-danger-subtle px-3 py-1">
                                     {{ $pelanggan->pesanan_count }} Pesanan
                                 </span>
                             </td>

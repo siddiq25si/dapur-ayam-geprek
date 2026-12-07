@@ -6,7 +6,7 @@
 <div class="container py-4">
     <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3 mb-4">
         <div>
-            <h2 class="fw-bold mb-1">Checkout Pemesanan Katering</h2>
+            <h1 class="h2 fw-bold mb-1">Checkout Pemesanan Katering</h1>
             <p class="text-muted small mb-0">Lengkapi jadwal acara dan alamat pengantaran pesanan Anda.</p>
         </div>
         <a href="{{ route('keranjang.index') }}" class="btn btn-outline-secondary align-self-start">
@@ -26,13 +26,13 @@
 
                     <div class="row g-3">
                         <div class="col-md-6">
-                            <label class="form-label fw-semibold small">Nama Pemesan</label>
-                            <input type="text" class="form-control bg-light" value="{{ Auth::user()->nama }}" readonly>
+                            <label for="customerName" class="form-label fw-semibold small">Nama Pemesan</label>
+                            <input type="text" id="customerName" class="form-control bg-light" value="{{ Auth::guard('pelanggan')->user()->nama }}" readonly>
                         </div>
 
                         <div class="col-md-6">
-                            <label class="form-label fw-semibold small">No. HP / WhatsApp Aktif <span class="text-danger">*</span></label>
-                            <input type="text" name="no_hp" class="form-control @error('no_hp') is-invalid @enderror"
+                            <label for="checkoutPhone" class="form-label fw-semibold small">No. HP / WhatsApp Aktif <span class="text-danger">*</span></label>
+                            <input type="text" id="checkoutPhone" name="no_hp" class="form-control @error('no_hp') is-invalid @enderror"
                                    value="{{ old('no_hp', $pelanggan->no_hp ?? '') }}"
                                    placeholder="Contoh: 081234567890" required>
                             @error('no_hp')
@@ -41,8 +41,8 @@
                         </div>
 
                         <div class="col-12">
-                            <label class="form-label fw-semibold small">Tanggal & Jam Pengantaran <span class="text-danger">*</span></label>
-                            <input type="datetime-local" name="tanggal_pengantaran"
+                            <label for="deliveryDate" class="form-label fw-semibold small">Tanggal & Jam Pengantaran <span class="text-danger">*</span></label>
+                            <input type="datetime-local" id="deliveryDate" name="tanggal_pengantaran"
                                    class="form-control @error('tanggal_pengantaran') is-invalid @enderror"
                                    value="{{ old('tanggal_pengantaran') }}" required>
                             <small class="text-muted">Pilih jadwal tiba makanan di lokasi acara Anda.</small>
@@ -52,8 +52,8 @@
                         </div>
 
                         <div class="col-12">
-                            <label class="form-label fw-semibold small">Alamat Lengkap Pengantaran <span class="text-danger">*</span></label>
-                            <textarea name="alamat_pengantaran" rows="3"
+                            <label for="deliveryAddress" class="form-label fw-semibold small">Alamat Lengkap Pengantaran <span class="text-danger">*</span></label>
+                            <textarea id="deliveryAddress" name="alamat_pengantaran" rows="3"
                                       class="form-control @error('alamat_pengantaran') is-invalid @enderror"
                                       placeholder="Masukkan nama jalan, nomor rumah/gedung, patokan, dan kecamatan..." required>{{ old('alamat_pengantaran', $pelanggan->alamat ?? '') }}</textarea>
                             @error('alamat_pengantaran')
@@ -92,7 +92,7 @@
                         <div class="fw-semibold mb-1"><i class="bi bi-bank me-1"></i> Rekening tujuan transfer</div>
                         <div>Bank BRI / BCA: <strong class="tabular-nums">1234-5678-9012</strong></div>
                         <div>Atas Nama: <strong>Dapur Ayam Geprek</strong></div>
-                        <button type="button" class="btn btn-sm btn-outline-danger mt-2" data-copy-text="123456789012">
+                        <button type="button" class="btn btn-sm btn-outline-danger mt-2" data-copy-text="123456789012" aria-label="Salin nomor rekening">
                             <i class="bi bi-copy me-1"></i> Salin Rekening
                         </button>
                         <div class="mt-2"><i class="bi bi-info-circle-fill me-1"></i> Setelah membuat pesanan, unggah bukti transfer pada halaman detail pesanan.</div>

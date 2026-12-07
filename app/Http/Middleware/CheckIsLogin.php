@@ -11,7 +11,7 @@ class CheckIsLogin
 {
     public function handle(Request $request, Closure $next): Response
     {
-        if (!Auth::check()) {
+        if (!Auth::guard('admin')->check() && !Auth::guard('pelanggan')->check()) {
             return redirect()->route('login')->with('error', 'Silakan login terlebih dahulu untuk melanjutkan!');
         }
 

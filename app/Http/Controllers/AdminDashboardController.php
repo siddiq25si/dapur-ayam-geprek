@@ -17,7 +17,7 @@ class AdminDashboardController extends Controller
         $menungguVerifikasi = Pembayaran::where('status_verifikasi', 'Menunggu Verifikasi')->count();
         $totalPendapatan = Pesanan::where('status_pesanan', 'Selesai')->sum('total_harga');
 
-        $pesananTerbaru = Pesanan::with(['pelanggan.user', 'pembayaran'])
+        $pesananTerbaru = Pesanan::with(['pelanggan.user', 'pembayaran', 'detailPesanan.menu'])
             ->latest('tanggal_pesan')
             ->take(5)
             ->get();

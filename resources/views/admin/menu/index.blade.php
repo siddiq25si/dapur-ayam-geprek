@@ -6,7 +6,7 @@
 @section('content')
 <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
     <div>
-        <h4 class="fw-bold mb-1">Daftar Menu Katering</h4>
+        <h2 class="h4 fw-bold mb-1">Daftar Menu Katering</h2>
         <p class="text-muted small mb-0">Kelola katalog paket katering, harga, stok porsi harian, dan foto menu.</p>
     </div>
     <a href="{{ route('admin.menu.create') }}" class="btn btn-danger px-4 shadow-sm">
@@ -19,15 +19,17 @@
     <div class="card-body">
         <form action="{{ route('admin.menu.index') }}" method="GET" class="row g-2 align-items-center">
             <div class="col-md-5">
+                <label for="adminMenuSearch" class="form-label fw-semibold">Cari menu</label>
                 <div class="input-group">
                     <span class="input-group-text bg-white text-muted"><i class="bi bi-search"></i></span>
-                    <input type="text" name="search" class="form-control"
+                    <input type="text" id="adminMenuSearch" name="search" class="form-control"
                            placeholder="Cari nama menu atau deskripsi..."
                            value="{{ request('search') }}">
                 </div>
             </div>
             <div class="col-md-4">
-                <select name="kategori" class="form-select">
+                <label for="adminMenuCategory" class="form-label fw-semibold">Kategori</label>
+                <select id="adminMenuCategory" name="kategori" class="form-select">
                     <option value="">-- Semua Kategori --</option>
                     @foreach ($kategoriList as $kat)
                         <option value="{{ $kat }}" {{ request('kategori') == $kat ? 'selected' : '' }}>
@@ -74,7 +76,7 @@
                             <td>
                                 @if ($item->foto)
                                     <img src="{{ asset('storage/' . $item->foto) }}"
-                                         alt="{{ $item->nama_menu }}"
+                                         alt="Foto {{ $item->nama_menu }}" width="60" height="60"
                                          class="admin-thumbnail border">
                                 @else
                                     <div class="rounded border bg-light d-flex align-items-center justify-content-center text-muted"
@@ -104,11 +106,11 @@
                             </td>
                             <td>
                                 @if ($item->status_menu === 'Tersedia')
-                                    <span class="badge bg-success-subtle text-success border border-success-subtle">
+                                    <span class="badge bg-success-subtle text-success-emphasis border border-success-subtle">
                                         Tersedia
                                     </span>
                                 @else
-                                    <span class="badge bg-danger-subtle text-danger border border-danger-subtle">
+                                    <span class="badge bg-danger-subtle text-danger-emphasis border border-danger-subtle">
                                         Habis
                                     </span>
                                 @endif
@@ -116,16 +118,17 @@
                             <td class="text-center pe-4">
                                 <div class="d-flex justify-content-center gap-1">
                                     <a href="{{ route('admin.menu.edit', $item->id_menu) }}"
-                                       class="btn btn-sm btn-warning text-dark" title="Edit Menu">
-                                        <i class="bi bi-pencil-square"></i>
+                                       class="btn btn-sm btn-warning text-dark" title="Edit Menu"
+                                       aria-label="Edit menu {{ $item->nama_menu }}">
+                                        <i class="bi bi-pencil-square" aria-hidden="true"></i>
                                     </a>
                                     <form action="{{ route('admin.menu.destroy', $item->id_menu) }}"
                                           method="POST"
                                           data-confirm="Hapus menu {{ $item->nama_menu }}? Tindakan ini tidak dapat dibatalkan.">
                                         @csrf
                                         @method('DELETE')
-                                        <button type="submit" class="btn btn-sm btn-danger" title="Hapus Menu">
-                                            <i class="bi bi-trash"></i>
+                                        <button type="submit" class="btn btn-sm btn-danger" aria-label="Hapus menu {{ $item->nama_menu }}">
+                                            <i class="bi bi-trash" aria-hidden="true"></i>
                                         </button>
                                     </form>
                                 </div>

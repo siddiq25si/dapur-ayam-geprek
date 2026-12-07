@@ -6,7 +6,7 @@
 <div class="container py-4">
     <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3 mb-4">
         <div>
-            <h2 class="fw-bold mb-1">Keranjang Belanja</h2>
+            <h1 class="h2 fw-bold mb-1">Keranjang Belanja</h1>
             <p class="text-muted small mb-0">Periksa kembali daftar menu dan jumlah porsi sebelum melakukan checkout.</p>
         </div>
         <a href="{{ route('menu.katalog') }}" class="btn btn-outline-secondary align-self-start">
@@ -38,7 +38,7 @@
                                                 @if (!empty($item['foto']))
                                                     <img src="{{ asset('storage/' . $item['foto']) }}"
                                                          alt="{{ $item['nama_menu'] }}"
-                                                         class="rounded border object-fit-cover"
+                                                         width="56" height="56" class="rounded border object-fit-cover"
                                                          style="width: 56px; height: 56px;">
                                                 @else
                                                     <div class="rounded border bg-danger-subtle text-danger d-flex align-items-center justify-content-center"
@@ -55,13 +55,13 @@
                                                 @csrf
                                                 @method('PATCH')
                                                 <div class="qty-stepper" aria-label="Pilih jumlah porsi">
-                                                    <button type="button" data-step="down" aria-label="Kurangi jumlah">−</button>
+                                                    <button type="button" data-step="down" aria-label="Kurangi jumlah porsi">−</button>
                                                     <input type="number" name="jumlah" value="{{ $item['jumlah'] }}" min="1"
                                                            data-quantity-input class="form-control form-control-sm" aria-label="Jumlah porsi">
-                                                    <button type="button" data-step="up" aria-label="Tambah jumlah">+</button>
+                                                    <button type="button" data-step="up" aria-label="Tambah jumlah porsi">+</button>
                                                 </div>
-                                                <button type="submit" class="btn btn-sm btn-outline-dark" title="Perbarui Jumlah">
-                                                    <i class="bi bi-check-lg"></i>
+                                                <button type="submit" class="btn btn-sm btn-outline-dark" aria-label="Simpan jumlah {{ $item['nama_menu'] }}">
+                                                    <i class="bi bi-check-lg" aria-hidden="true"></i>
                                                 </button>
                                             </form>
                                         </td>
@@ -72,8 +72,8 @@
                                             <form action="{{ route('keranjang.hapus', $id) }}" method="POST" data-confirm="Hapus {{ $item['nama_menu'] }} dari keranjang?">
                                                 @csrf
                                                 @method('DELETE')
-                                                <button type="submit" class="btn btn-sm btn-outline-danger" title="Hapus Item">
-                                                    <i class="bi bi-trash"></i>
+                                                <button type="submit" class="btn btn-sm btn-outline-danger" aria-label="Hapus {{ $item['nama_menu'] }} dari keranjang">
+                                                    <i class="bi bi-trash" aria-hidden="true"></i>
                                                 </button>
                                             </form>
                                         </td>
@@ -106,7 +106,7 @@
                     <a href="{{ route('checkout.index') }}" class="btn btn-danger btn-lg w-100 fw-bold">
                         Lanjut ke Checkout <i class="bi bi-arrow-right ms-1"></i>
                     </a>
-                    @guest
+                    @unless (Auth::guard('pelanggan')->check())
                         <small class="text-muted text-center d-block mt-2">
                             Anda akan diminta masuk sebagai pelanggan sebelum menyelesaikan checkout.
                         </small>

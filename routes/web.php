@@ -29,7 +29,9 @@ Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
 Route::post('/login', [AuthController::class, 'login'])->name('login.post');
 Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
 Route::post('/register', [AuthController::class, 'register'])->name('register.post');
-Route::post('/logout', [AuthController::class, 'logout'])->middleware('checkislogin')->name('logout');
+Route::post('/logout', [AuthController::class, 'logoutPelanggan'])
+    ->middleware(['checkislogin', 'checkrole:pelanggan'])
+    ->name('logout');
 
 // ==========================================
 // 2. ZONA PELANGGAN (Wajib Login & Role Pelanggan)
@@ -47,6 +49,7 @@ Route::middleware(['checkislogin', 'checkrole:pelanggan'])->group(function () {
 // 3. ZONA ADMIN DASHBOARD (Wajib Login & Role Admin)
 // ==========================================
 Route::prefix('admin')->name('admin.')->middleware(['checkislogin', 'checkrole:admin'])->group(function () {
+    Route::post('/logout', [AuthController::class, 'logoutAdmin'])->name('logout');
     Route::get('/dashboard', [AdminDashboardController::class, 'index'])->name('dashboard');
     Route::resource('menu', AdminMenuController::class)->except(['show']);
 
@@ -59,11 +62,6 @@ Route::prefix('admin')->name('admin.')->middleware(['checkislogin', 'checkrole:a
     // Data Pelanggan
     Route::get('/pelanggan', [AdminPelangganController::class, 'index'])->name('pelanggan.index');
 
-    // Pengaturan Toko
-    Route::get('/pengaturan', [AdminPengaturanController::class, 'index'])->name('pengaturan.index');
-    Route::put('/pengaturan', [AdminPengaturanController::class, 'update'])->name('pengaturan.update');
-
-    // Pengaturan Toko & Galeri Katering (Multiple Upload)
     Route::get('/pengaturan', [AdminPengaturanController::class, 'index'])->name('pengaturan.index');
     Route::put('/pengaturan', [AdminPengaturanController::class, 'update'])->name('pengaturan.update');
     Route::post('/pengaturan/galeri', [AdminPengaturanController::class, 'uploadGaleri'])->name('pengaturan.galeri.upload');

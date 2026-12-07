@@ -25,16 +25,16 @@ class HomeController extends Controller
 
     public function menu(Request $request)
     {
-        $menus = Menu::where('status_menu', 'Tersedia')
-            ->where(function ($query) use ($request) {
+        $menus = Menu::where(function ($query) use ($request) {
                 $query->filter($request->only(['search', 'kategori']));
             })
             ->latest('id_menu')
             ->paginate(6)
             ->withQueryString();
 
+        $pengaturan = PengaturanWeb::first();
         $kategoriList = ['Paket Kotak', 'Paket Acara', 'Lauk Tambahan', 'Minuman'];
 
-        return view('menu.index', compact('menus', 'kategoriList'));
+        return view('menu.index', compact('menus', 'kategoriList', 'pengaturan'));
     }
 }

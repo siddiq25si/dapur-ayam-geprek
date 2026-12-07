@@ -13,7 +13,7 @@ class PelangganPesananController extends Controller
 {
     public function index()
     {
-        $pelanggan = Auth::user()->pelanggan;
+        $pelanggan = Auth::guard('pelanggan')->user()->pelanggan;
 
         $pesanans = $pelanggan
             ? Pesanan::with(['detailPesanan.menu', 'pembayaran'])
@@ -27,7 +27,7 @@ class PelangganPesananController extends Controller
 
     public function show(Pesanan $pesanan)
     {
-        $pelanggan = Auth::user()->pelanggan;
+        $pelanggan = Auth::guard('pelanggan')->user()->pelanggan;
 
         if (!$pelanggan || $pesanan->id_pelanggan !== $pelanggan->id_pelanggan) {
             abort(403, 'Anda tidak memiliki akses ke pesanan ini.');
@@ -41,7 +41,7 @@ class PelangganPesananController extends Controller
 
     public function uploadBukti(Request $request, Pesanan $pesanan)
     {
-        $pelanggan = Auth::user()->pelanggan;
+        $pelanggan = Auth::guard('pelanggan')->user()->pelanggan;
 
         if (!$pelanggan || $pesanan->id_pelanggan !== $pelanggan->id_pelanggan) {
             abort(403, 'Anda tidak memiliki akses ke pesanan ini.');

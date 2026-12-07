@@ -5,26 +5,36 @@
     const closeBtn = document.getElementById('closeSidebar');
     const backdrop = document.getElementById('adminSidebarBackdrop');
 
+    const setSidebarOpen = (isOpen) => {
+        if (!sidebar || !backdrop || !toggleBtn) return;
+
+        sidebar.classList.toggle('show', isOpen);
+        backdrop.classList.toggle('show', isOpen);
+        toggleBtn.setAttribute('aria-expanded', String(isOpen));
+
+        if (isOpen) {
+            closeBtn?.focus();
+        } else {
+            toggleBtn.focus();
+        }
+    };
+
     if (toggleBtn) {
         toggleBtn.addEventListener('click', () => {
-            sidebar.classList.add('show');
-            backdrop.classList.add('show');
+            setSidebarOpen(!sidebar.classList.contains('show'));
         });
     }
     if (closeBtn) {
-        closeBtn.addEventListener('click', closeSidebar);
+        closeBtn.addEventListener('click', () => setSidebarOpen(false));
     }
     if (backdrop) {
-        backdrop.addEventListener('click', closeSidebar);
-    }
-
-    function closeSidebar() {
-        sidebar.classList.remove('show');
-        backdrop.classList.remove('show');
+        backdrop.addEventListener('click', () => setSidebarOpen(false));
     }
 
     document.addEventListener('keydown', (event) => {
-        if (event.key === 'Escape') closeSidebar();
+        if (event.key === 'Escape' && sidebar?.classList.contains('show')) {
+            setSidebarOpen(false);
+        }
     });
 </script>
 @include('layouts.partials.ui-scripts')

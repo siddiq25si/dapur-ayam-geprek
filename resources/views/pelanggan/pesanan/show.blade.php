@@ -14,12 +14,13 @@
 @endphp
 
 <div class="container py-4">
+    <h1 class="h2 fw-bold mb-3">Detail Pesanan #{{ $pesanan->id_pesanan }}</h1>
     <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
         <a href="{{ route('pelanggan.pesanan.index') }}" class="btn btn-outline-secondary btn-sm no-print">
             <i class="bi bi-arrow-left me-1"></i> Kembali ke Riwayat Pesanan
         </a>
         <div class="d-flex gap-2 no-print">
-            <button type="button" class="btn btn-outline-dark btn-sm" onclick="window.print()">
+            <button type="button" class="btn btn-outline-dark btn-sm" onclick="window.print()" aria-label="Cetak nota pesanan">
                 <i class="bi bi-printer me-1"></i> Cetak Nota
             </button>
             <a href="{{ $waUrl }}" target="_blank" rel="noopener noreferrer" class="btn btn-success btn-sm px-3 fw-semibold">
@@ -126,7 +127,8 @@
                         <small class="text-muted d-block mb-1">Bukti Transfer yang Diunggah:</small>
                         <a href="{{ asset('storage/' . $pesanan->pembayaran->bukti_transfer) }}" target="_blank" rel="noopener noreferrer">
                             <img src="{{ asset('storage/' . $pesanan->pembayaran->bukti_transfer) }}"
-                                 alt="Bukti Transfer" class="img-fluid rounded-3 border w-100" style="max-height: 240px; object-fit: cover;">
+                                 alt="Bukti transfer pesanan {{ $pesanan->id_pesanan }}" width="800" height="600"
+                                 class="img-fluid rounded-3 border w-100" style="max-height: 240px; object-fit: cover; aspect-ratio: 4 / 3;">
                         </a>
                         <small class="text-muted d-block mt-1">
                             Diunggah pada: {{ \Carbon\Carbon::parse($pesanan->pembayaran->tanggal_bayar)->locale('id')->translatedFormat('d M Y, H:i') }}
@@ -138,12 +140,12 @@
                     <form action="{{ route('pelanggan.pembayaran.upload', $pesanan->id_pesanan) }}" method="POST" enctype="multipart/form-data" class="no-print">
                         @csrf
                         <div class="mb-3">
-                            <label class="form-label fw-semibold small">
+                            <label for="bukti_transfer" class="form-label fw-semibold small">
                                 {{ $pesanan->pembayaran ? 'Unggah Ulang Bukti Transfer' : 'Unggah Bukti Transfer' }} <span class="text-danger">*</span>
                             </label>
-                            <input type="file" name="bukti_transfer" accept="image/*" data-image-preview="paymentProofPreview"
+                            <input type="file" id="bukti_transfer" name="bukti_transfer" accept="image/jpeg,image/png,image/webp" data-image-preview="paymentProofPreview"
                                    class="form-control @error('bukti_transfer') is-invalid @enderror" required>
-                            <img id="paymentProofPreview" class="d-none mt-3 rounded-3 border object-fit-cover w-100" src="" alt="Pratinjau bukti transfer" style="max-height: 220px;">
+                            <img id="paymentProofPreview" class="d-none mt-3 rounded-3 border object-fit-cover w-100" src="" alt="Pratinjau bukti transfer" width="800" height="600" style="max-height: 220px; aspect-ratio: 4 / 3;">
                             <small class="text-muted">Format JPG/PNG/WEBP, maksimal 2 MB.</small>
                             @error('bukti_transfer')
                                 <div class="invalid-feedback">{{ $message }}</div>

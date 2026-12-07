@@ -11,14 +11,28 @@ class CheckRole
 {
     public function handle(Request $request, Closure $next, string $role): Response
     {
-        if (!Auth::check() || Auth::user()->role !== $role) {
-            if (Auth::check() && Auth::user()->role === 'admin') {
-                return redirect()->route('admin.dashboard')->with('error', 'Akses ditolak! Halaman tersebut khusus pelanggan.');
-            }
+        $guard = match ($role) {
+            'admin' => 'admin',
+            'pelanggan' => 'pelanggan',
+            default => null,
+        };
+        $user = $guard ? Auth::guard($guard)->user() : null;
 
-            return redirect()->route('home')->with('error', 'Akses ditolak! Anda tidak memiliki izin membuka halaman Admin.');
+        if ($user && $user->role === $role) {
+            return $next($request);
         }
 
-        return $next($request);
+        if (Auth::guard('admin')->check()) {
+            return redirect()->route('admin.dashboard')
+                ->with('error', 'Akses ditolak! Halaman tersebut khusus pelanggan.');
+        }
+
+        if (Auth::guard('pelanggan')->check()) {
+            return redirect()->route('home')
+                ->with('error', 'Akses ditolak! Halaman tersebut khusus admin.');
+        }
+
+        return redirect()->route('login')
+            ->with('error', 'Silakan login dengan akun yang sesuai untuk melanjutkan.');
     }
 }

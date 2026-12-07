@@ -8,12 +8,12 @@
     <div class="card-body">
         <form action="{{ route('admin.pesanan.index') }}" method="GET" class="row g-2 align-items-end">
             <div class="col-md-5">
-                <label class="form-label small fw-semibold text-muted">Cari ID Pesanan / Nama Pelanggan</label>
-                <input type="text" name="search" class="form-control" placeholder="Contoh: Budi atau 1" value="{{ request('search') }}">
+                <label for="orderSearch" class="form-label small fw-semibold text-muted">Cari ID Pesanan / Nama Pelanggan</label>
+                <input type="text" id="orderSearch" name="search" class="form-control" placeholder="Contoh: Budi atau 1" value="{{ request('search') }}">
             </div>
             <div class="col-md-4">
-                <label class="form-label small fw-semibold text-muted">Filter Status Pesanan</label>
-                <select name="status" class="form-select">
+                <label for="orderStatus" class="form-label small fw-semibold text-muted">Filter Status Pesanan</label>
+                <select id="orderStatus" name="status" class="form-select">
                     <option value="">-- Semua Status --</option>
                     @foreach ($statusList as $status)
                         <option value="{{ $status }}" {{ request('status') === $status ? 'selected' : '' }}>
@@ -40,6 +40,7 @@
                     <tr>
                         <th class="ps-4">ID</th>
                         <th>Pelanggan</th>
+                        <th>Menu</th>
                         <th>Jadwal Antar</th>
                         <th>Total Harga</th>
                         <th>Pembayaran</th>
@@ -69,6 +70,18 @@
                                 </div>
                             </td>
                             <td>
+                                @php($menuPesanan = $item->detailPesanan->first()?->menu)
+                                @if ($menuPesanan?->foto)
+                                    <img src="{{ asset('storage/' . $menuPesanan->foto) }}"
+                                         alt="Foto {{ $menuPesanan->nama_menu }}" width="48" height="48"
+                                         class="admin-thumbnail">
+                                @else
+                                    <span class="admin-thumbnail-placeholder" aria-label="Foto menu tidak tersedia">
+                                        <i class="bi bi-egg-fried" aria-hidden="true"></i>
+                                    </span>
+                                @endif
+                            </td>
+                            <td>
                                 <div>{{ \Carbon\Carbon::parse($item->tanggal_pengantaran)->locale('id')->translatedFormat('d M Y, H:i') }}</div>
                                 <small class="text-muted">Pesan: {{ \Carbon\Carbon::parse($item->tanggal_pesan)->locale('id')->translatedFormat('d M Y') }}</small>
                             </td>
@@ -77,7 +90,7 @@
                                 @if ($item->pembayaran)
                                     <x-status-badge :status="$item->pembayaran->status_verifikasi" />
                                 @else
-                                    <span class="badge bg-secondary-subtle text-secondary">Belum Bayar</span>
+                                    <span class="badge bg-secondary-subtle text-secondary-emphasis">Belum Bayar</span>
                                 @endif
                             </td>
                             <td>
@@ -91,7 +104,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="7" class="text-center py-5 text-muted">
+                            <td colspan="8" class="text-center py-5 text-muted">
                                 <i class="bi bi-inbox fs-2 d-block mb-2"></i>
                                 Belum ada pesanan masuk.
                             </td>

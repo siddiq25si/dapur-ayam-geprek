@@ -1,61 +1,68 @@
 @props(['menu'])
 
-<div class="col-md-6 col-lg-4" data-reveal>
-    <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden menu-card">
+@php
+    $tersedia = $menu->status_menu === 'Tersedia' && $menu->stok_porsi > 0;
+    $statusTidakTersedia = $menu->stok_porsi <= 0 ? 'Stok Habis' : 'Tidak Tersedia';
+@endphp
+
+<div class="col-md-6 col-lg-4">
+    <article class="card h-100 border menu-card">
         <div class="menu-card-image position-relative bg-light">
             @if ($menu->foto)
                 <img src="{{ asset('storage/' . $menu->foto) }}"
-                     alt="{{ $menu->nama_menu }}"
+                     alt="Foto {{ $menu->nama_menu }}"
+                     width="600" height="450"
                      class="w-100 h-100 object-fit-cover"
                      loading="lazy">
             @else
-                <div class="w-100 h-100 d-flex flex-column align-items-center justify-content-center text-muted bg-danger-subtle">
-                    <i class="bi bi-egg-fried fs-1 text-danger"></i>
-                    <small class="fw-semibold text-danger mt-1">Dapur Ayam Geprek</small>
+                <div class="menu-image-placeholder w-100 h-100 d-flex flex-column align-items-center justify-content-center" role="img" aria-label="Foto {{ $menu->nama_menu }} belum tersedia">
+                    <i class="bi bi-egg-fried" aria-hidden="true"></i>
+                    <span>Foto menu belum tersedia</span>
                 </div>
             @endif
 
-            <span class="badge bg-white text-dark shadow-sm position-absolute top-0 start-0 m-3 px-3 py-2 rounded-pill">
+            <span class="badge category-badge position-absolute top-0 start-0 m-3">
                 {{ $menu->kategori_menu }}
             </span>
-            <span class="badge {{ $menu->stok_porsi > 0 && $menu->status_menu === 'Tersedia' ? 'bg-success' : 'bg-secondary' }} position-absolute top-0 end-0 m-3 px-3 py-2 rounded-pill">
-                {{ $menu->stok_porsi > 0 && $menu->status_menu === 'Tersedia' ? 'Tersedia' : 'Habis' }}
-            </span>
+            @unless ($tersedia)
+                <span class="badge stock-badge position-absolute top-0 end-0 m-3">
+                    {{ $statusTidakTersedia }}
+                </span>
+            @endunless
         </div>
 
         <div class="card-body d-flex flex-column p-4">
-            <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
-                <h5 class="card-title fw-bold mb-0 text-dark">{{ $menu->nama_menu }}</h5>
-            </div>
-
-            <p class="card-text text-muted small flex-grow-1 mb-3">
-                {{ \Illuminate\Support\Str::limit($menu->deskripsi ?? 'Paket katering ayam geprek lezat dan higienis.', 95) }}
+            <h3 class="h5 card-title fw-bold mb-2">{{ $menu->nama_menu }}</h3>
+            <p class="card-text text-secondary small flex-grow-1 mb-3">
+                {{ \Illuminate\Support\Str::limit($menu->deskripsi ?: 'Informasi menu belum ditambahkan.', 100) }}
             </p>
 
-            <div class="d-flex justify-content-between align-items-center mb-3 pt-2 border-top">
-                <div>
-                    <small class="text-muted d-block">Harga / Porsi</small>
-                    <span class="fs-5 fw-bold text-danger tabular-nums">Rp {{ number_format($menu->harga, 0, ',', '.') }}</span>
-                </div>
-                <small class="text-muted">{{ $menu->stok_porsi }} porsi tersedia</small>
+            <div class="menu-card-price mb-3 pt-3 border-top">
+                <small class="text-secondary d-block">Harga per porsi</small>
+                <span class="fs-5 fw-bold text-danger tabular-nums">Rp {{ number_format($menu->harga, 0, ',', '.') }}</span>
             </div>
 
-            @if ($menu->status_menu === 'Tersedia' && $menu->stok_porsi > 0)
-                <form action="{{ route('keranjang.tambah', $menu->id_menu) }}" method="POST" class="d-flex gap-2 mt-auto align-items-center">
+            @if ($tersedia)
+                <form action="{{ route('keranjang.tambah', $menu->id_menu) }}" method="POST" class="d-flex flex-wrap gap-2 mt-auto align-items-end">
                     @csrf
-                    <div class="qty-stepper" aria-label="Pilih jumlah porsi">
-                        <button type="button" data-step="down" aria-label="Kurangi jumlah">−</button>
-                        <input type="number" name="jumlah" value="1" min="1" max="{{ $menu->stok_porsi }}"
-                               data-quantity-input class="form-control" aria-label="Jumlah porsi">
-                        <button type="button" data-step="up" aria-label="Tambah jumlah">+</button>
+                    <div class="menu-quantity">
+                        <label for="menu-quantity-{{ $menu->id_menu }}" class="form-label small fw-semibold mb-1">Jumlah porsi</label>
+                        <div class="qty-stepper" role="group" aria-label="Pilih jumlah porsi">
+                            <button type="button" data-step="down" aria-label="Kurangi jumlah porsi">−</button>
+                            <input type="number" id="menu-quantity-{{ $menu->id_menu }}" name="jumlah" value="1" min="1" max="{{ $menu->stok_porsi }}"
+                                   data-quantity-input class="form-control" aria-label="Jumlah porsi">
+                            <button type="button" data-step="up" aria-label="Tambah jumlah porsi">+</button>
+                        </div>
                     </div>
-                    <button type="submit" class="btn btn-danger w-100 fw-semibold rounded-3">
-                        <i class="bi bi-cart-plus me-1"></i> Pesan Menu
+                    <button type="submit" class="btn btn-danger flex-grow-1 fw-semibold">
+                        <i class="bi bi-cart-plus me-1" aria-hidden="true"></i> Tambah ke Keranjang
                     </button>
                 </form>
             @else
-                <button type="button" class="btn btn-secondary w-100 mt-auto" disabled>Stok Habis</button>
+                <button type="button" class="btn btn-outline-secondary w-100 mt-auto" disabled>
+                    {{ $statusTidakTersedia }}
+                </button>
             @endif
         </div>
-    </div>
+    </article>
 </div>

@@ -36,7 +36,7 @@ class KeranjangController extends Controller
         $jumlahBaru = $jumlahSaatIni + $jumlahTambah;
 
         if ($jumlahBaru > $menu->stok_porsi) {
-            return back()->with('error', 'Jumlah melebihi sisa stok tersedia (' . $menu->stok_porsi . ' porsi).');
+            return back()->with('error', 'Jumlah yang dipilih melebihi ketersediaan menu. Kurangi jumlah porsi atau pilih menu lain.');
         }
 
         $keranjang[$menu->id_menu] = [
@@ -66,7 +66,7 @@ class KeranjangController extends Controller
 
         $menu = Menu::find($id_menu);
         if ($menu && $request->jumlah > $menu->stok_porsi) {
-            return back()->with('error', 'Stok "' . $menu->nama_menu . '" hanya tersisa ' . $menu->stok_porsi . ' porsi.');
+            return back()->with('error', 'Jumlah yang dipilih melebihi ketersediaan menu "' . $menu->nama_menu . '". Kurangi jumlah porsi atau pilih menu lain.');
         }
 
         $keranjang[$id_menu]['jumlah'] = (int) $request->jumlah;

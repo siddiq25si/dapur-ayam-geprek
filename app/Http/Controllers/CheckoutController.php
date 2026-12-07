@@ -26,7 +26,7 @@ class CheckoutController extends Controller
             $totalHarga += $item['harga'] * $item['jumlah'];
         }
 
-        $pelanggan = Auth::user()->pelanggan;
+        $pelanggan = Auth::guard('pelanggan')->user()->pelanggan;
 
         return view('checkout.index', compact('keranjang', 'totalHarga', 'pelanggan'));
     }
@@ -49,8 +49,8 @@ class CheckoutController extends Controller
         ]);
 
         try {
-            $pesanan = DB::transaction(function () use ($keranjang, $validated) {
-                $user = Auth::user();
+            $user = Auth::guard('pelanggan')->user();
+            $pesanan = DB::transaction(function () use ($keranjang, $validated, $user) {
 
                 // Pastikan profil pelanggan tersedia dan perbarui kontak/alamat terbaru
                 $pelanggan = Pelanggan::updateOrCreate(
