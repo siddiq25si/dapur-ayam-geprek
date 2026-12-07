@@ -29,7 +29,7 @@ CREATE TABLE IF NOT EXISTS `cache` (
   KEY `cache_expiration_index` (`expiration`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- Dumping data for table db_dapur_geprek.cache: ~0 rows (approximately)
+-- Dumping data for table db_dapur_geprek.cache: ~2 rows (approximately)
 
 -- Dumping structure for table db_dapur_geprek.cache_locks
 DROP TABLE IF EXISTS `cache_locks`;
@@ -61,7 +61,7 @@ CREATE TABLE IF NOT EXISTS `detail_pesanan` (
   CONSTRAINT `detail_pesanan_id_pesanan_foreign` FOREIGN KEY (`id_pesanan`) REFERENCES `pesanan` (`id_pesanan`) ON DELETE CASCADE
 ) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- Dumping data for table db_dapur_geprek.detail_pesanan: ~3 rows (approximately)
+-- Dumping data for table db_dapur_geprek.detail_pesanan: ~2 rows (approximately)
 INSERT INTO `detail_pesanan` (`id_detail`, `id_pesanan`, `id_menu`, `jumlah`, `harga_satuan`, `subtotal`, `created_at`, `updated_at`) VALUES
 	(1, 1, 1, 1, 18000, 18000, '2026-11-27 11:03:48', '2026-11-27 11:03:48'),
 	(2, 1, 6, 1, 5000, 5000, '2026-11-27 11:03:48', '2026-11-27 11:03:48'),
@@ -93,12 +93,11 @@ CREATE TABLE IF NOT EXISTS `galeri_katering` (
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
   PRIMARY KEY (`id_galeri`)
-) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- Dumping data for table db_dapur_geprek.galeri_katering: ~2 rows (approximately)
 INSERT INTO `galeri_katering` (`id_galeri`, `judul_foto`, `file_foto`, `created_at`, `updated_at`) VALUES
-	(1, 'Pesanan Kantor 20 Paket Acara', 'galeri/iIooWsXziv0m38EdrQdmTYApM4j5igSEi8GwSmGJ.jpg', '2026-11-27 07:29:40', '2026-11-27 07:29:40'),
-	(2, 'Protein Ayam Geprek ini bikin badan jadi kekar', 'galeri/TdEGDD4IdZGdtHfu959WJvRxglI9w2srWGq4P1sl.jpg', '2026-11-27 11:00:15', '2026-11-27 11:00:15');
+	(3, 'Menu Dapur Ayam Geprek', 'galeri/zdrYewqIxtIFpdled58ZtsDEHYktT7gRuaZNNjSL.png', '2026-12-06 23:03:41', '2026-12-06 23:03:41');
 
 -- Dumping structure for table db_dapur_geprek.jobs
 DROP TABLE IF EXISTS `jobs`;
@@ -147,18 +146,36 @@ CREATE TABLE IF NOT EXISTS `menu` (
   `status_menu` enum('Tersedia','Habis') COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'Tersedia',
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
+  `is_active` tinyint(1) NOT NULL DEFAULT '1',
   PRIMARY KEY (`id_menu`)
-) ENGINE=InnoDB AUTO_INCREMENT=8 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=25 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- Dumping data for table db_dapur_geprek.menu: ~7 rows (approximately)
-INSERT INTO `menu` (`id_menu`, `nama_menu`, `kategori_menu`, `harga`, `stok_porsi`, `deskripsi`, `foto`, `status_menu`, `created_at`, `updated_at`) VALUES
-	(1, 'Paket Kotak Ayam Geprek Original', 'Paket Kotak', 18000, 99, 'Nasi putih hangat, ayam geprek krispi sambal bawang khas (Level 1-5), lalapan segar, dan tahu/tempe goreng.', 'menu/ohvDjxQbcUsgncYVFal7e88fOz2mqLKJQzuNVrF4.jpg', 'Tersedia', '2026-11-27 06:53:42', '2026-11-27 11:03:48'),
-	(2, 'Paket Kotak Ayam Geprek Mozzarella', 'Paket Kotak', 24000, 75, 'Ayam geprek pedas gurih dengan lelehan keju mozzarella bakar di atasnya, lengkap dengan nasi dan lalapan.', 'menu/6YRVy9gszxxFrbwSvtitDVuceMaSDfdPqVaDVVqN.jpg', 'Tersedia', '2026-11-27 06:53:42', '2026-11-27 09:34:10'),
-	(3, 'Paket Kotak Ayam Geprek Sambal Matah', 'Paket Kotak', 20000, 80, 'Perpaduan ayam geprek renyah dengan irisan segar sambal matah kecombrang khas Bali.', 'menu/vbahiAtZ4y3biqIjxazp0wPTHmHRqLkN32UIq2uS.jpg', 'Tersedia', '2026-11-27 06:53:42', '2026-11-27 09:32:35'),
-	(4, 'Paket Tumpeng Mini Ayam Geprek', 'Paket Acara', 32000, 40, 'Nasi kuning tumpeng mini dengan lauk ayam geprek suwir pedas, perkedel, telur balado, dan urap sayur.', 'menu/MSEnhhJCeJbWxgFYiyhzUafMTuqCXSO5ZfKmUeNA.jpg', 'Tersedia', '2026-11-27 06:53:42', '2026-11-27 09:30:24'),
-	(5, 'Tahu & Tempe Geprek Krispi (Isi 4)', 'Lauk Tambahan', 8000, 119, 'Tahu dan tempe goreng tepung krispi digeprek dengan sambal bawang pedas.', 'menu/d1dHhjpX2ErvKwDv54jIql1kIhg7R3PBwFQZbTGp.jpg', 'Tersedia', '2026-11-27 06:53:42', '2026-11-27 11:03:48'),
-	(6, 'Es Teh Manis', 'Minuman', 5000, 149, 'Minuman segar pendamping paket katering acara maupun rapat kantor.', 'menu/qiRD4wc7f5wxhFxAQInVNxJVjIawzbLR7guC2iv5.jpg', 'Tersedia', '2026-11-27 06:53:42', '2026-11-27 11:03:48'),
-	(7, 'Jeruk Peras Cup', 'Minuman', 7000, 150, 'Minuman segar berkualitas', 'menu/4IiGw6cPR3zE7mzCHyyfj4EjaH2xQ1jiOBJGCKbE.jpg', 'Tersedia', '2026-11-27 09:18:25', '2026-11-27 09:22:39');
+-- Dumping data for table db_dapur_geprek.menu: ~6 rows (approximately)
+INSERT INTO `menu` (`id_menu`, `nama_menu`, `kategori_menu`, `harga`, `stok_porsi`, `deskripsi`, `foto`, `status_menu`, `created_at`, `updated_at`, `is_active`) VALUES
+	(1, 'Paket Kotak Ayam Geprek Original', 'Paket Kotak', 18000, 99, 'Nasi putih hangat, ayam geprek krispi sambal bawang khas (Level 1-5), lalapan segar, dan tahu/tempe goreng.', 'menu/ohvDjxQbcUsgncYVFal7e88fOz2mqLKJQzuNVrF4.jpg', 'Tersedia', '2026-11-27 06:53:42', '2026-12-06 23:16:11', 0),
+	(2, 'Paket Kotak Ayam Geprek Mozzarella', 'Paket Kotak', 24000, 75, 'Ayam geprek pedas gurih dengan lelehan keju mozzarella bakar di atasnya, lengkap dengan nasi dan lalapan.', 'menu/6YRVy9gszxxFrbwSvtitDVuceMaSDfdPqVaDVVqN.jpg', 'Tersedia', '2026-11-27 06:53:42', '2026-12-06 23:16:11', 0),
+	(3, 'Paket Kotak Ayam Geprek Sambal Matah', 'Paket Kotak', 20000, 80, 'Perpaduan ayam geprek renyah dengan irisan segar sambal matah kecombrang khas Bali.', 'menu/vbahiAtZ4y3biqIjxazp0wPTHmHRqLkN32UIq2uS.jpg', 'Tersedia', '2026-11-27 06:53:42', '2026-12-06 23:16:11', 0),
+	(4, 'Paket Tumpeng Mini Ayam Geprek', 'Paket Acara', 32000, 40, 'Nasi kuning tumpeng mini dengan lauk ayam geprek suwir pedas, perkedel, telur balado, dan urap sayur.', 'menu/MSEnhhJCeJbWxgFYiyhzUafMTuqCXSO5ZfKmUeNA.jpg', 'Tersedia', '2026-11-27 06:53:42', '2026-12-06 23:16:11', 0),
+	(5, 'Tahu & Tempe Geprek Krispi (Isi 4)', 'Lauk Tambahan', 8000, 119, 'Tahu dan tempe goreng tepung krispi digeprek dengan sambal bawang pedas.', 'menu/d1dHhjpX2ErvKwDv54jIql1kIhg7R3PBwFQZbTGp.jpg', 'Tersedia', '2026-11-27 06:53:42', '2026-12-06 23:16:11', 0),
+	(6, 'Es Teh Manis', 'Minuman', 5000, 149, 'Teh manis dingin segar pelepas dahaga.', 'menu/qiRD4wc7f5wxhFxAQInVNxJVjIawzbLR7guC2iv5.jpg', 'Tersedia', '2026-11-27 06:53:42', '2026-12-06 23:16:11', 1),
+	(7, 'Jeruk Peras Cup', 'Minuman', 7000, 150, 'Minuman segar berkualitas', 'menu/4IiGw6cPR3zE7mzCHyyfj4EjaH2xQ1jiOBJGCKbE.jpg', 'Tersedia', '2026-11-27 09:18:25', '2026-12-06 23:16:11', 0),
+	(8, 'Paket 1 (Nasi, Ayam Geprek Original, Es Teh Manis)', 'Paket Hemat', 18000, 25, 'Paket hemat lengkap nasi putih hangat, ayam geprek original sambal bawang, dan es teh manis segar.', 'menu/1uxF4fewWodo6vRvfTaWn1pNQyFJyF6Olzkb4QJO.png', 'Tersedia', '2026-12-06 23:16:11', '2026-12-07 00:02:19', 1),
+	(9, 'Paket 2 (Nasi, Ayam Geprek Mozzarella, Es Jeruk)', 'Paket Hemat', 23000, 25, 'Paket komplit nasi putih, ayam geprek lelehan keju mozzarella, dan es jeruk segar.', 'menu/BUkLJdt1dl4BxmvKwzIprqvdV0qviwnQz2mI0NzV.png', 'Tersedia', '2026-12-06 23:16:11', '2026-12-07 00:02:01', 1),
+	(10, 'Nasi Ayam Geprek Original', 'Paket Geprek', 15000, 25, 'Ayam goreng krispi dengan sambal bawang khas, disajikan dengan nasi hangat, timun, dan selada segar.', 'menu/Rhz97ltm0J33WdU4EmJrMgsncm0vCc2CEaItWigr.jpg', 'Tersedia', '2026-12-06 23:16:11', '2026-12-07 00:01:37', 1),
+	(11, 'Nasi Ayam Geprek Sambal Ijo', 'Paket Geprek', 16000, 25, 'Ayam geprek krispi berpadu sambal cabai hijau segar yang gurih dan pedas nikmat.', 'menu/7pnzAVXaHGEj2mcsN5VPBQ2qAHvnvtlkzX5qk34r.jpg', 'Tersedia', '2026-12-06 23:16:11', '2026-12-07 00:01:20', 1),
+	(12, 'Nasi Ayam Geprek Mozzarella', 'Paket Geprek', 20000, 25, 'Ayam geprek pedas gurih dengan topping lelehan keju mozzarella panggang yang lumer.', 'menu/K2imHgYgkfKvsdOmvfPtAa4AJSDVvlngpXQBq7RQ.jpg', 'Tersedia', '2026-12-06 23:16:11', '2026-12-07 00:01:06', 1),
+	(13, 'Nasi Ayam Geprek Kremes', 'Paket Geprek', 17000, 25, 'Nasi hangat dengan ayam geprek sambal bawang ditambah taburan kremesan renyah gurih.', 'menu/N4erMzxu9aF9ayFIVQ24X5JAME7JFPD97YpEZrGa.jpg', 'Tersedia', '2026-12-06 23:16:11', '2026-12-07 00:00:54', 1),
+	(14, 'Nasi Telur Geprek Krispi', 'Paket Geprek', 12000, 25, 'Telur dadar krispi digeprek dengan sambal bawang dadak dan nasi putih hangat.', 'menu/33n2ENWrCdoGu4L1cBnIQBSISdRiWmc3UZEhbjkH.jpg', 'Tersedia', '2026-12-06 23:16:11', '2026-12-07 00:00:40', 1),
+	(15, 'Kulit Ayam Crispy', 'Lauk Tambahan', 10000, 25, 'Kulit ayam goreng tepung super renyah dan gurih.', 'menu/6aEbhxLSLY31vLIcV7IKVebTkbEw41agB45JQ60o.jpg', 'Tersedia', '2026-12-06 23:16:11', '2026-12-07 00:00:25', 1),
+	(16, 'Tempe Mendoan', 'Lauk Tambahan', 8000, 25, 'Tempe mendoan hangat digoreng garing di luar dan lembut di dalam.', 'menu/YsqjhHc9vgjOhyMJYK126YZhLW8FskZc1mvkJSAD.jpg', 'Tersedia', '2026-12-06 23:16:11', '2026-12-07 00:00:15', 1),
+	(17, 'Tahu Crispy', 'Lauk Tambahan', 8000, 25, 'Potongan tahu goreng renyah cocok sebagai pendamping makan.', 'menu/zvcI3RVF1SklvjfdeIpLYjIuMAbCHe0MpXoIaE6w.jpg', 'Tersedia', '2026-12-06 23:16:11', '2026-12-07 00:00:06', 1),
+	(18, 'Telur Dadar / Ceplok', 'Lauk Tambahan', 5000, 25, 'Pilihan telur dadar gurih atau telur mata sapi.', 'menu/SSm46hA0KEz4M4NRZxTkOpPL4xH9F3HxHsqU2hHh.jpg', 'Tersedia', '2026-12-06 23:16:11', '2026-12-06 23:59:56', 1),
+	(19, 'Es Jeruk Segar', 'Minuman', 7000, 25, 'Perasan jeruk asli dingin yang manis dan menyegarkan.', 'menu/Ay6KhSR4XxgkNG7iBXNZGtKvYKibnp43RPMrEHeg.jpg', 'Tersedia', '2026-12-06 23:16:11', '2026-12-06 23:58:25', 1),
+	(20, 'Es Lemon Tea', 'Minuman', 8000, 25, 'Perpaduan teh pilihan dan kesegaran perasan lemon.', 'menu/vLtT4ovwoQbDcUXYJty8pmgJP27mGj1dk6joyFE3.jpg', 'Tersedia', '2026-12-06 23:16:11', '2026-12-06 23:58:17', 1),
+	(21, 'Air Mineral', 'Minuman', 4000, 25, 'Air mineral kemasan dingin/normal.', 'menu/9Kpkn9IFijqoNsfk1ocrsDTRM6qQvQNNDYFYVwpl.jpg', 'Tersedia', '2026-12-06 23:16:11', '2026-12-06 23:58:06', 1),
+	(22, 'Nasi Putih', 'Add On', 4000, 25, 'Tambahan 1 porsi nasi putih hangat tabur bawang goreng.', 'menu/sFhuKFjjqSQ9pb240B9pr4nbObKAY0DxWomiUkWn.jpg', 'Tersedia', '2026-12-06 23:16:11', '2026-12-06 23:57:50', 1),
+	(23, 'Ekstra Sambal Bawang / Ijo', 'Add On', 3000, 25, 'Tambahan porsi sambal ulek dadakan pilihan (bawang atau cabai hijau).', 'menu/KvoiItge4JdlmYISE6gD4viOMIgfvnjyUiwbQu5X.jpg', 'Tersedia', '2026-12-06 23:16:11', '2026-12-06 23:57:41', 1),
+	(24, 'Ekstra Kremesan', 'Add On', 3000, 25, 'Tambahan taburan kremesan renyah khas Dapur Ayam Geprek.', 'menu/GrMx6Xfm3WLp1CYquhxFc1C6MNXH1JUsnDaKlrDp.jpg', 'Tersedia', '2026-12-06 23:16:11', '2026-12-06 23:57:26', 1);
 
 -- Dumping structure for table db_dapur_geprek.migrations
 DROP TABLE IF EXISTS `migrations`;
@@ -167,9 +184,9 @@ CREATE TABLE IF NOT EXISTS `migrations` (
   `migration` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
   `batch` int NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=11 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=12 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- Dumping data for table db_dapur_geprek.migrations: ~10 rows (approximately)
+-- Dumping data for table db_dapur_geprek.migrations: ~0 rows (approximately)
 INSERT INTO `migrations` (`id`, `migration`, `batch`) VALUES
 	(1, '0001_01_01_000000_create_users_table', 1),
 	(2, '0001_01_01_000001_create_cache_table', 1),
@@ -180,7 +197,8 @@ INSERT INTO `migrations` (`id`, `migration`, `batch`) VALUES
 	(7, '2026_11_16_005749_create_detail_pesanan_table', 1),
 	(8, '2026_11_16_005754_create_pembayaran_table', 1),
 	(9, '2026_11_16_005758_create_pengaturan_web_table', 1),
-	(10, '2026_11_27_140239_create_galeri_katerings_table', 2);
+	(10, '2026_11_27_140239_create_galeri_katerings_table', 2),
+	(11, '2026_12_07_061053_add_is_active_to_menu_table', 3);
 
 -- Dumping structure for table db_dapur_geprek.password_reset_tokens
 DROP TABLE IF EXISTS `password_reset_tokens`;
@@ -207,7 +225,7 @@ CREATE TABLE IF NOT EXISTS `pelanggan` (
   CONSTRAINT `pelanggan_id_user_foreign` FOREIGN KEY (`id_user`) REFERENCES `users` (`id_user`) ON DELETE CASCADE
 ) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- Dumping data for table db_dapur_geprek.pelanggan: ~2 rows (approximately)
+-- Dumping data for table db_dapur_geprek.pelanggan: ~0 rows (approximately)
 INSERT INTO `pelanggan` (`id_pelanggan`, `id_user`, `no_hp`, `alamat`, `created_at`, `updated_at`) VALUES
 	(1, 2, '081234567890', 'Jl. Umban Sari No. 15, Rumbai, Pekanbaru', '2026-11-27 06:53:42', '2026-11-27 06:53:42'),
 	(2, 3, '0812345678', 'Jl kayangan Belakang Pos Polisi', '2026-11-27 09:56:44', '2026-11-27 11:03:48');
@@ -228,7 +246,7 @@ CREATE TABLE IF NOT EXISTS `pembayaran` (
   CONSTRAINT `pembayaran_id_pesanan_foreign` FOREIGN KEY (`id_pesanan`) REFERENCES `pesanan` (`id_pesanan`) ON DELETE CASCADE
 ) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- Dumping data for table db_dapur_geprek.pembayaran: ~1 rows (approximately)
+-- Dumping data for table db_dapur_geprek.pembayaran: ~0 rows (approximately)
 INSERT INTO `pembayaran` (`id_pembayaran`, `id_pesanan`, `tanggal_bayar`, `jumlah_bayar`, `bukti_transfer`, `status_verifikasi`, `created_at`, `updated_at`) VALUES
 	(1, 1, '2026-11-27 18:04:35', 31000, 'pembayaran/uXL78P7gahH9LSTqnEc3J8V0aOD6ozNfQiVB5XhU.jpg', 'Terverifikasi', '2026-11-27 11:04:35', '2026-11-27 11:05:03');
 
@@ -244,7 +262,7 @@ CREATE TABLE IF NOT EXISTS `pengaturan_web` (
   PRIMARY KEY (`id_pengaturan`)
 ) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- Dumping data for table db_dapur_geprek.pengaturan_web: ~1 rows (approximately)
+-- Dumping data for table db_dapur_geprek.pengaturan_web: ~0 rows (approximately)
 INSERT INTO `pengaturan_web` (`id_pengaturan`, `jam_buka`, `no_whatsapp`, `status_halal`, `created_at`, `updated_at`) VALUES
 	(1, '08:00 - 20:00 WIB (Setiap Hari)', '6281234567890', 'Tersertifikasi Halal MUI', '2026-11-27 06:53:42', '2026-11-27 06:53:42');
 
@@ -265,7 +283,7 @@ CREATE TABLE IF NOT EXISTS `pesanan` (
   CONSTRAINT `pesanan_id_pelanggan_foreign` FOREIGN KEY (`id_pelanggan`) REFERENCES `pelanggan` (`id_pelanggan`) ON DELETE CASCADE
 ) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- Dumping data for table db_dapur_geprek.pesanan: ~1 rows (approximately)
+-- Dumping data for table db_dapur_geprek.pesanan: ~0 rows (approximately)
 INSERT INTO `pesanan` (`id_pesanan`, `id_pelanggan`, `tanggal_pesan`, `tanggal_pengantaran`, `alamat_pengantaran`, `total_harga`, `status_pesanan`, `created_at`, `updated_at`) VALUES
 	(1, 2, '2026-11-27 18:03:48', '2026-11-29 13:00:00', 'Jl kayangan Belakang Pos Polisi', 31000, 'Selesai', '2026-11-27 11:03:48', '2026-11-27 11:05:43');
 
@@ -283,11 +301,11 @@ CREATE TABLE IF NOT EXISTS `sessions` (
   KEY `sessions_last_activity_index` (`last_activity`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- Dumping data for table db_dapur_geprek.sessions: ~3 rows (approximately)
+-- Dumping data for table db_dapur_geprek.sessions: ~2 rows (approximately)
 INSERT INTO `sessions` (`id`, `user_id`, `ip_address`, `user_agent`, `payload`, `last_activity`) VALUES
-	('3kms7Vp6BUy8WbL68YyVvDUzn5Igoa1xSnZtmlGC', NULL, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36', 'eyJfdG9rZW4iOiI0Sm5LSGN1ZnE4emluaFIxazE3bWF1Z2o3aUxRUExpVE1UUFpsMWx2IiwiX2ZsYXNoIjp7Im5ldyI6W10sIm9sZCI6W119LCJfcHJldmlvdXMiOnsidXJsIjoiaHR0cDpcL1wvMTI3LjAuMC4xOjgwMDBcL2xvZ2luIiwicm91dGUiOiJsb2dpbiJ9fQ==', 1796456992),
-	('7NqaLzaUzZPiP3APakmJIr4sbKUYp2dvl3hxF2V4', NULL, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36', 'eyJfdG9rZW4iOiJSVjlkMk9BOHUzZEdnYno3M2RxOW5WRHJjSzlra09YdHJGc1JHa3BQIiwiX3ByZXZpb3VzIjp7InVybCI6Imh0dHA6XC9cLzEyNy4wLjAuMTo4MDAwIiwicm91dGUiOiJob21lIn0sIl9mbGFzaCI6eyJvbGQiOltdLCJuZXciOltdfX0=', 1796611329),
-	('JjjL9kLJLuETqQuk1yMVFM7fo38HXy0qPOx7lCpe', NULL, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Code/1.148.0 Chrome/150.0.7871.250 Electron/43.8.10 Safari/537.36', 'eyJfdG9rZW4iOiJGY1o1NFFmYzBtb1JvZ1VpYklDNWpicVhPS2pYMmtaQ0Uzd0pCbXUyIiwiX3ByZXZpb3VzIjp7InVybCI6Imh0dHA6XC9cLzEyNy4wLjAuMTo4MDAwIiwicm91dGUiOiJob21lIn0sIl9mbGFzaCI6eyJvbGQiOltdLCJuZXciOltdfX0=', 1796456942);
+	('Cokn7WKPaQlDk8GB9frkW3Ro937iACX92lnKPim0', 1, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36', 'eyJfdG9rZW4iOiJ6NVM2Rk5XWmxURGVMVXpxb051UkJKVXFibHdMN3VaOENzUU1ENjUwIiwiX3ByZXZpb3VzIjp7InVybCI6Imh0dHA6XC9cLzEyNy4wLjAuMTo4MDAwXC9hZG1pblwvcGVzYW5hbiIsInJvdXRlIjoiYWRtaW4ucGVzYW5hbi5pbmRleCJ9LCJfZmxhc2giOnsib2xkIjpbXSwibmV3IjpbXX0sImxvZ2luX2FkbWluXzU5YmEzNmFkZGMyYjJmOTQwMTU4MGYwMTRjN2Y1OGVhNGUzMDk4OWQiOjEsInBhc3N3b3JkX2hhc2hfYWRtaW4iOiJiMzA5ZjU2ZmEzYTMzYWM2MmMxNzUzODEwYmExZDRmZDQ1MzYyMTE4Njg5ZjIxNDVhOWUzMzE1MjMxMmM3ZDBiIn0=', 1796627533),
+	('j9DkoirDD2AkHgkIsATVxZtPooieOCX3ShLPdpJs', NULL, '127.0.0.1', 'Mozilla/5.0 (Windows NT; Windows NT 10.0; en-US) WindowsPowerShell/5.1.26100.9818', 'eyJfdG9rZW4iOiJpcGg3WUh2RTVxWlMxOTd4clhDYU1vZ3hPdHdTZDJGT0FNdTVkZlRlIiwiX3ByZXZpb3VzIjp7InVybCI6Imh0dHA6XC9cLzEyNy4wLjAuMTo4MDAwIiwicm91dGUiOiJob21lIn0sIl9mbGFzaCI6eyJvbGQiOltdLCJuZXciOltdfX0=', 1796621015),
+	('oTb28nIv8S5RZhEX9CTLEw2WSozrA6o7sDJFKRUY', NULL, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Code/1.148.0 Chrome/150.0.7871.250 Electron/43.8.10 Safari/537.36', 'eyJfdG9rZW4iOiJIRlVXelQ5S3BySFFtZXJnOHVjQ1VHU1JtZ3FiZHM3bnRzNkYzNFNmIiwiX3ByZXZpb3VzIjp7InVybCI6Imh0dHA6XC9cLzEyNy4wLjAuMTo4MDAwIiwicm91dGUiOiJob21lIn0sIl9mbGFzaCI6eyJvbGQiOltdLCJuZXciOltdfSwia2VyYW5qYW5nIjpbXSwidXJsIjp7ImludGVuZGVkIjoiaHR0cDpcL1wvMTI3LjAuMC4xOjgwMDBcL2NoZWNrb3V0In0sInBhc3N3b3JkX2hhc2hfYWRtaW4iOiJiMzA5ZjU2ZmEzYTMzYWM2MmMxNzUzODEwYmExZDRmZDQ1MzYyMTE4Njg5ZjIxNDVhOWUzMzE1MjMxMmM3ZDBiIn0=', 1796624517);
 
 -- Dumping structure for table db_dapur_geprek.users
 DROP TABLE IF EXISTS `users`;
@@ -303,7 +321,7 @@ CREATE TABLE IF NOT EXISTS `users` (
   UNIQUE KEY `users_email_unique` (`email`)
 ) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- Dumping data for table db_dapur_geprek.users: ~3 rows (approximately)
+-- Dumping data for table db_dapur_geprek.users: ~2 rows (approximately)
 INSERT INTO `users` (`id_user`, `nama`, `email`, `password`, `role`, `created_at`, `updated_at`) VALUES
 	(1, 'Admin Dapur Geprek', 'admin@dapurgeprek.com', '$2y$12$CeVMnDSaLXwrGdpMOvzTUuFEEy1PAO6RobyKUXgxZFLJCxyKAc.mO', 'admin', '2026-11-27 06:53:42', '2026-11-27 06:53:42'),
 	(2, 'Budi Santoso', 'budi@gmail.com', '$2y$12$nNCSAfW4FKtBVwAy1CsMx.Yae2pqTjmCXFgAnybr5lU2yiuSVnlVe', 'pelanggan', '2026-11-27 06:53:42', '2026-11-27 06:53:42'),
