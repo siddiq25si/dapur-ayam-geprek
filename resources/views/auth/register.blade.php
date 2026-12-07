@@ -7,30 +7,32 @@
     <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
     <style>
-        :root { --brand-red: #B91C1C; --brand-deep: #991B1B; --ink: #1C1917; --cream: #FFFBF7; }
-        body { min-height: 100vh; display: flex; flex-direction: column; background: var(--cream); color: var(--ink); font-family: 'Inter', sans-serif; }
-        h1, h2, h3, .btn, .navbar-brand { font-family: 'Plus Jakarta Sans', sans-serif; }
+        :root { --brand-red: #141311; --brand-deep: #080807; --gold: #C59B4E; --ink: #141311; --cream: #FAF8F5; }
+        body { min-height: 100vh; display: flex; flex-direction: column; background: var(--cream); color: var(--ink); font-family: 'Plus Jakarta Sans', sans-serif; }
+        h1, h2, h3 { font-family: 'Playfair Display', serif; }
+        .btn, .navbar-brand { font-family: 'Plus Jakarta Sans', sans-serif; }
         .auth-header, .auth-footer { flex: 0 0 auto; }
         .auth-header { padding: 1.25rem 0; }
         .auth-main { flex: 1 0 auto; display: grid; place-items: center; padding-top: 1rem; padding-bottom: 3rem; }
-        .auth-card { width: min(100%, 1080px); overflow: hidden; border: 1px solid #F1E8DF; border-radius: 1.25rem; background: #fff; }
+        .auth-card { width: min(100%, 1080px); overflow: hidden; border: 1px solid #E5DED3; border-radius: 1.25rem; background: #fff; }
         .brand-panel { position: relative; min-height: 590px; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; padding: 2rem; background: var(--brand-red); color: #fff; }
         .brand-panel::after { position: absolute; right: -5rem; bottom: -7rem; width: 18rem; height: 18rem; border: 1px solid rgba(255,255,255,.2); border-radius: 50%; content: ''; pointer-events: none; }
         .brand-panel > * { position: relative; z-index: 1; }
         .brand-panel .text-white-75 { color: rgba(255,255,255,.84) !important; }
-        .brand-food-mark { display: grid; width: 5rem; height: 5rem; place-items: center; margin: 2.5rem 0 1.4rem; border: 1px solid rgba(255,255,255,.35); border-radius: 1.1rem; color: #FFE0B2; font-size: 2.7rem; }
+        .brand-food-mark { display: grid; width: 5rem; height: 5rem; place-items: center; margin: 2.5rem 0 1.4rem; border: 1px solid rgba(197,155,78,.55); border-radius: 1.1rem; color: #E1BF7B; font-size: 2.7rem; }
         .auth-form-panel { padding: clamp(1.5rem, 5vw, 3.5rem); }
-        .auth-form-panel .form-control { min-height: 48px; border-color: #F1E8DF; border-radius: .65rem; }
-        .auth-form-panel .form-control:focus { border-color: #D97706; box-shadow: 0 0 0 .22rem rgba(217,119,6,.16); }
-        .btn-geprek { min-height: 48px; border-color: var(--brand-red); background: var(--brand-red); color: #fff; font-weight: 700; }
-        .btn-geprek:hover { border-color: var(--brand-deep); background: var(--brand-deep); color: #fff; }
+        .auth-form-panel .form-control { min-height: 48px; border-color: #E5DED3; border-radius: .75rem; }
+        .auth-form-panel .form-control:focus { border-color: #A98235; box-shadow: 0 0 0 .22rem rgba(197,155,78,.2); }
+        .btn-geprek { min-height: 48px; border-color: var(--gold); border-radius: 999px; background: var(--gold); color: var(--ink); font-weight: 700; }
+        .btn-geprek:hover { border-color: #D6B66F; background: #D6B66F; color: var(--ink); }
+        .text-danger { color: #76591F !important; }
         a[href], button, label[for] { cursor: pointer; }
         button:disabled { cursor: not-allowed; }
-        a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px solid #D97706; outline-offset: 3px; }
+        a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px solid #A98235; outline-offset: 3px; }
         @media (max-width: 767.98px) { .auth-main { padding-top: 0; } .brand-panel { min-height: 260px; } .brand-food-mark { width: 3.5rem; height: 3.5rem; margin: 1.25rem 0 .8rem; font-size: 1.8rem; } }
         @media (max-width: 420px) { .auth-header nav { align-items: flex-start !important; flex-direction: column; gap: .75rem; } }
         @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; } }

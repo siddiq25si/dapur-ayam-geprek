@@ -52,11 +52,11 @@ class PelangganPesananController extends Controller
         }
 
         $request->validate([
-            'bukti_transfer' => 'required|image|mimes:jpeg,png,jpg,webp|max:2048',
+            'bukti_transfer' => 'required|image|mimes:jpeg,png,jpg,webp|max:5120',
         ], [
             'bukti_transfer.required' => 'Silakan pilih foto bukti transfer terlebih dahulu.',
-            'bukti_transfer.image'    => 'File harus berupa gambar (JPG, PNG, atau WEBP).',
-            'bukti_transfer.max'      => 'Ukuran foto bukti transfer maksimal 2 MB.',
+            'bukti_transfer.image' => 'File harus berupa gambar (JPG, PNG, atau WEBP).',
+            'bukti_transfer.max' => 'Ukuran foto maksimal 5 MB.',
         ]);
 
         // Hapus bukti transfer lama jika pelanggan mengunggah ulang (misal setelah ditolak)
@@ -71,9 +71,9 @@ class PelangganPesananController extends Controller
         Pembayaran::updateOrCreate(
             ['id_pesanan' => $pesanan->id_pesanan],
             [
-                'tanggal_bayar'     => now(),
-                'jumlah_bayar'      => $pesanan->total_harga,
-                'bukti_transfer'    => $path,
+                'tanggal_bayar' => now(),
+                'jumlah_bayar' => $pesanan->total_harga,
+                'bukti_transfer' => $path,
                 'status_verifikasi' => 'Menunggu Verifikasi',
             ]
         );

@@ -14,43 +14,54 @@ class AuthController extends Controller
 {
     public function showLogin(): View
     {
-        return view('auth.login');
+        return view('auth.login', ['isAdminLogin' => false]);
     }
 
     public function login(Request $request): RedirectResponse
     {
         $validated = $request->validate([
-            'email'    => 'required|email',
+            'email' => 'required|email',
             'password' => 'required',
         ]);
 
-        $user = User::where('email', $validated['email'])->first();
-
-        if (!$user || !Hash::check($validated['password'], $user->password)) {
+        if (! Auth::guard('pelanggan')->attempt($validated + ['role' => 'pelanggan'])) {
             return back()->withErrors([
                 'email' => 'Email atau password yang Anda masukkan salah.',
             ])->withInput();
         }
 
-        if ($user->role === 'admin') {
-            Auth::guard('admin')->login($user);
-            $request->session()->regenerate();
+        $request->session()->regenerate();
 
-            return redirect()->route('admin.dashboard')
-                ->with('success', 'Selamat datang kembali, ' . $user->nama . '!');
+        $pelanggan = Auth::guard('pelanggan')->user();
+
+        return redirect()->route('home')
+            ->with('success', 'Login berhasil! Selamat datang, '.$pelanggan->nama.'.');
+    }
+
+    public function showAdminLogin(): View
+    {
+        return view('auth.login', ['isAdminLogin' => true]);
+    }
+
+    public function loginAdmin(Request $request): RedirectResponse
+    {
+        $validated = $request->validate([
+            'email' => 'required|email',
+            'password' => 'required',
+        ]);
+
+        if (! Auth::guard('admin')->attempt($validated + ['role' => 'admin'])) {
+            return back()->withErrors([
+                'email' => 'Email atau password yang Anda masukkan salah.',
+            ])->withInput();
         }
 
-        if ($user->role === 'pelanggan') {
-            Auth::guard('pelanggan')->login($user);
-            $request->session()->regenerate();
+        $request->session()->regenerate();
 
-            return redirect()->route('home')
-                ->with('success', 'Login berhasil! Selamat datang, ' . $user->nama . '.');
-        }
+        $admin = Auth::guard('admin')->user();
 
-        return back()->withErrors([
-            'email' => 'Email atau password yang Anda masukkan salah.',
-        ])->withInput();
+        return redirect()->route('admin.dashboard')
+            ->with('success', 'Selamat datang kembali, '.$admin->nama.'!');
     }
 
     public function showRegister(): View
@@ -61,24 +72,24 @@ class AuthController extends Controller
     public function register(Request $request): RedirectResponse
     {
         $validated = $request->validate([
-            'nama'     => 'required|string|max:100',
-            'email'    => 'required|email|unique:users,email',
-            'no_hp'    => 'required|string|max:20',
-            'alamat'   => 'required|string',
+            'nama' => 'required|string|max:100',
+            'email' => 'required|email|unique:users,email',
+            'no_hp' => 'required|string|max:20',
+            'alamat' => 'required|string',
             'password' => 'required|string|min:6|confirmed',
         ]);
 
         $user = User::create([
-            'nama'     => $validated['nama'],
-            'email'    => $validated['email'],
+            'nama' => $validated['nama'],
+            'email' => $validated['email'],
             'password' => Hash::make($validated['password']),
-            'role'     => 'pelanggan',
+            'role' => 'pelanggan',
         ]);
 
         Pelanggan::create([
             'id_user' => $user->id_user,
-            'no_hp'   => $validated['no_hp'],
-            'alamat'  => $validated['alamat'],
+            'no_hp' => $validated['no_hp'],
+            'alamat' => $validated['alamat'],
         ]);
 
         Auth::guard('pelanggan')->login($user);

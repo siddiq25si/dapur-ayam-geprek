@@ -1,9 +1,20 @@
 @php
     $keranjang = session('keranjang', []);
     $totalItem = array_sum(array_column($keranjang, 'jumlah'));
-    $pelangganAktif = Auth::guard('pelanggan')->user();
-    $adminAktif = Auth::guard('admin')->user();
+    $pelangganAktif = Auth::guard('pelanggan')->check()
+        ? Auth::guard('pelanggan')->user()
+        : null;
+    $adminAktif = Auth::guard('admin')->check()
+        ? Auth::guard('admin')->user()
+        : null;
 @endphp
+
+<header class="public-topbar">
+    <div class="container d-flex justify-content-between align-items-center gap-3">
+        <span><i class="bi bi-egg-fried me-2" aria-hidden="true"></i>Paket katering untuk rapat, syukuran, dan acara keluarga.</span>
+        <a href="{{ route('menu.katalog') }}">Jelajahi menu <i class="bi bi-arrow-up-right ms-1" aria-hidden="true"></i></a>
+    </div>
+</header>
 
 <nav class="navbar navbar-expand-lg sticky-top py-3 public-navbar">
     <div class="container">
@@ -26,8 +37,18 @@
                     </a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link {{ request()->routeIs('menu.katalog') ? 'active' : '' }}" href="{{ route('menu.katalog') }}" @if (request()->routeIs('menu.katalog')) aria-current="page" @endif>
-                        Katalog Menu
+                    <a class="nav-link" href="{{ route('home') }}#menu-unggulan">
+                        Menu
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ route('home') }}#tentang-dapur">
+                        Tentang
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ route('home') }}#galeri-katering">
+                        Galeri
                     </a>
                 </li>
                 @if ($pelangganAktif)
@@ -118,8 +139,8 @@
                 @endif
 
                 @if (!$pelangganAktif)
-                    <a href="{{ route('login') }}" class="btn btn-outline-dark px-3">Masuk sebagai pelanggan</a>
-                    <a href="{{ route('register') }}" class="btn btn-danger px-3 fw-semibold">Daftar</a>
+                    <a href="{{ route('login') }}" class="btn btn-outline-dark px-3">Masuk</a>
+                    <a href="{{ route('register') }}" class="btn btn-gold px-3 fw-semibold">Daftar</a>
                 @endif
             </div>
         </div>

@@ -11,7 +11,7 @@ class AdminDashboardController extends Controller
 {
     public function index()
     {
-        $totalMenu = Menu::count();
+        $totalMenu = Menu::active()->count();
         $totalPelanggan = Pelanggan::count();
         $totalPesanan = Pesanan::count();
         $menungguVerifikasi = Pembayaran::where('status_verifikasi', 'Menunggu Verifikasi')->count();

@@ -24,19 +24,22 @@ Route::post('/keranjang/tambah/{menu}', [KeranjangController::class, 'tambah'])-
 Route::patch('/keranjang/update/{id_menu}', [KeranjangController::class, 'update'])->name('keranjang.update');
 Route::delete('/keranjang/hapus/{id_menu}', [KeranjangController::class, 'hapus'])->name('keranjang.hapus');
 
-// Rute Autentikasi
-Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
-Route::post('/login', [AuthController::class, 'login'])->name('login.post');
-Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
-Route::post('/register', [AuthController::class, 'register'])->name('register.post');
+// Rute Autentikasi Pelanggan
+Route::middleware('guest:pelanggan')->group(function () {
+    Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
+    Route::post('/login', [AuthController::class, 'login'])->name('login.post');
+    Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
+    Route::post('/register', [AuthController::class, 'register'])->name('register.post');
+});
+
 Route::post('/logout', [AuthController::class, 'logoutPelanggan'])
-    ->middleware(['checkislogin', 'checkrole:pelanggan'])
+    ->middleware(['auth:pelanggan', 'checkrole:pelanggan'])
     ->name('logout');
 
 // ==========================================
 // 2. ZONA PELANGGAN (Wajib Login & Role Pelanggan)
 // ==========================================
-Route::middleware(['checkislogin', 'checkrole:pelanggan'])->group(function () {
+Route::middleware(['auth:pelanggan', 'checkrole:pelanggan'])->group(function () {
     Route::get('/checkout', [CheckoutController::class, 'index'])->name('checkout.index');
     Route::post('/checkout', [CheckoutController::class, 'store'])->name('checkout.store');
 
@@ -48,22 +51,29 @@ Route::middleware(['checkislogin', 'checkrole:pelanggan'])->group(function () {
 // ==========================================
 // 3. ZONA ADMIN DASHBOARD (Wajib Login & Role Admin)
 // ==========================================
-Route::prefix('admin')->name('admin.')->middleware(['checkislogin', 'checkrole:admin'])->group(function () {
-    Route::post('/logout', [AuthController::class, 'logoutAdmin'])->name('logout');
-    Route::get('/dashboard', [AdminDashboardController::class, 'index'])->name('dashboard');
-    Route::resource('menu', AdminMenuController::class)->except(['show']);
+Route::prefix('admin')->name('admin.')->group(function () {
+    Route::middleware('guest:admin')->group(function () {
+        Route::get('/login', [AuthController::class, 'showAdminLogin'])->name('login');
+        Route::post('/login', [AuthController::class, 'loginAdmin'])->name('login.post');
+    });
 
-    // Kelola Pesanan & Verifikasi Pembayaran
-    Route::get('/pesanan', [AdminPesananController::class, 'index'])->name('pesanan.index');
-    Route::get('/pesanan/{pesanan}', [AdminPesananController::class, 'show'])->name('pesanan.show');
-    Route::patch('/pesanan/{pesanan}/status', [AdminPesananController::class, 'updateStatus'])->name('pesanan.update-status');
-    Route::patch('/pembayaran/{pembayaran}/verifikasi', [AdminPesananController::class, 'verifikasiPembayaran'])->name('pembayaran.verifikasi');
+    Route::middleware(['auth:admin', 'checkrole:admin'])->group(function () {
+        Route::post('/logout', [AuthController::class, 'logoutAdmin'])->name('logout');
+        Route::get('/dashboard', [AdminDashboardController::class, 'index'])->name('dashboard');
+        Route::resource('menu', AdminMenuController::class)->except(['show']);
 
-    // Data Pelanggan
-    Route::get('/pelanggan', [AdminPelangganController::class, 'index'])->name('pelanggan.index');
+        // Kelola Pesanan & Verifikasi Pembayaran
+        Route::get('/pesanan', [AdminPesananController::class, 'index'])->name('pesanan.index');
+        Route::get('/pesanan/{pesanan}', [AdminPesananController::class, 'show'])->name('pesanan.show');
+        Route::patch('/pesanan/{pesanan}/status', [AdminPesananController::class, 'updateStatus'])->name('pesanan.update-status');
+        Route::patch('/pembayaran/{pembayaran}/verifikasi', [AdminPesananController::class, 'verifikasiPembayaran'])->name('pembayaran.verifikasi');
 
-    Route::get('/pengaturan', [AdminPengaturanController::class, 'index'])->name('pengaturan.index');
-    Route::put('/pengaturan', [AdminPengaturanController::class, 'update'])->name('pengaturan.update');
-    Route::post('/pengaturan/galeri', [AdminPengaturanController::class, 'uploadGaleri'])->name('pengaturan.galeri.upload');
-    Route::delete('/pengaturan/galeri/{galeri}', [AdminPengaturanController::class, 'hapusGaleri'])->name('pengaturan.galeri.hapus');
+        // Data Pelanggan
+        Route::get('/pelanggan', [AdminPelangganController::class, 'index'])->name('pelanggan.index');
+
+        Route::get('/pengaturan', [AdminPengaturanController::class, 'index'])->name('pengaturan.index');
+        Route::put('/pengaturan', [AdminPengaturanController::class, 'update'])->name('pengaturan.update');
+        Route::post('/pengaturan/galeri', [AdminPengaturanController::class, 'uploadGaleri'])->name('pengaturan.galeri.upload');
+        Route::delete('/pengaturan/galeri/{galeri}', [AdminPengaturanController::class, 'hapusGaleri'])->name('pengaturan.galeri.hapus');
+    });
 });

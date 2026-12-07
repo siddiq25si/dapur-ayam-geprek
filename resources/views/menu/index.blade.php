@@ -4,12 +4,13 @@
 
 @section('content')
 <div class="container py-4">
-    <div class="text-center mb-4">
-        <h1 class="fw-bold">Katalog Menu Katering</h1>
-        <p class="text-muted">Pilih paket ayam geprek, lauk tambahan, dan minuman segar sesuai kebutuhan acara Anda.</p>
-    </div>
+    <header class="catalog-page-header">
+        <span class="section-kicker">Dapur Ayam Geprek</span>
+        <h1 class="mb-2">Katalog Menu Katering</h1>
+        <p class="mb-0">Pilih paket ayam geprek, lauk tambahan, dan minuman segar sesuai kebutuhan acara Anda.</p>
+    </header>
 
-    <div class="card border rounded-4 mb-4">
+    <div class="card catalog-filter-card rounded-4 mb-4">
         <div class="card-body p-3 p-md-4">
             <form action="{{ route('menu.katalog') }}" method="GET" class="row g-2 align-items-center mb-3">
                 @if (request('kategori'))
@@ -49,13 +50,13 @@
         </div>
     </div>
 
-    <h2 class="h4 fw-bold mb-3">Pilihan menu</h2>
+    <h2 class="h4 mb-3">Pilihan menu</h2>
     <div class="row g-4">
         @forelse ($menus as $item)
             <x-menu-card :menu="$item" />
         @empty
             <div class="col-12">
-                <div class="card border-0 shadow-sm rounded-4 py-5 text-center text-muted">
+                <div class="catalog-empty py-5 text-center text-muted">
                     <i class="bi bi-search fs-1 mb-2"></i>
                     <p class="mb-2">Menu yang Anda cari tidak ditemukan.</p>
                     <div>

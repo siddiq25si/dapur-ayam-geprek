@@ -146,7 +146,7 @@
                             <input type="file" id="bukti_transfer" name="bukti_transfer" accept="image/jpeg,image/png,image/webp" data-image-preview="paymentProofPreview"
                                    class="form-control @error('bukti_transfer') is-invalid @enderror" required>
                             <img id="paymentProofPreview" class="d-none mt-3 rounded-3 border object-fit-cover w-100" src="" alt="Pratinjau bukti transfer" width="800" height="600" style="max-height: 220px; aspect-ratio: 4 / 3;">
-                            <small class="text-muted">Format JPG/PNG/WEBP, maksimal 2 MB.</small>
+                            <small class="text-muted">Format JPG/PNG/WEBP, maksimal 5 MB.</small>
                             @error('bukti_transfer')
                                 <div class="invalid-feedback">{{ $message }}</div>
                             @enderror

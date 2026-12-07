@@ -27,8 +27,8 @@ class KeranjangController extends Controller
 
         $jumlahTambah = (int) ($request->jumlah ?? 1);
 
-        if ($menu->status_menu !== 'Tersedia' || $menu->stok_porsi < 1) {
-            return back()->with('error', 'Maaf, stok menu "' . $menu->nama_menu . '" sedang habis.');
+        if (! $menu->is_active || $menu->status_menu !== 'Tersedia' || $menu->stok_porsi < 1) {
+            return back()->with('error', 'Maaf, stok menu "'.$menu->nama_menu.'" sedang habis.');
         }
 
         $keranjang = session('keranjang', []);
@@ -40,16 +40,16 @@ class KeranjangController extends Controller
         }
 
         $keranjang[$menu->id_menu] = [
-            'id_menu'   => $menu->id_menu,
+            'id_menu' => $menu->id_menu,
             'nama_menu' => $menu->nama_menu,
-            'harga'     => $menu->harga,
-            'foto'      => $menu->foto,
-            'jumlah'    => $jumlahBaru,
+            'harga' => $menu->harga,
+            'foto' => $menu->foto,
+            'jumlah' => $jumlahBaru,
         ];
 
         session(['keranjang' => $keranjang]);
 
-        return back()->with('success', '"' . $menu->nama_menu . '" berhasil ditambahkan ke keranjang!');
+        return back()->with('success', '"'.$menu->nama_menu.'" berhasil ditambahkan ke keranjang!');
     }
 
     public function update(Request $request, $id_menu)
@@ -60,13 +60,17 @@ class KeranjangController extends Controller
 
         $keranjang = session('keranjang', []);
 
-        if (!isset($keranjang[$id_menu])) {
+        if (! isset($keranjang[$id_menu])) {
             return back()->with('error', 'Item tidak ditemukan di keranjang.');
         }
 
         $menu = Menu::find($id_menu);
-        if ($menu && $request->jumlah > $menu->stok_porsi) {
-            return back()->with('error', 'Jumlah yang dipilih melebihi ketersediaan menu "' . $menu->nama_menu . '". Kurangi jumlah porsi atau pilih menu lain.');
+        if (! $menu || ! $menu->is_active || $menu->status_menu !== 'Tersedia' || $menu->stok_porsi < 1) {
+            return back()->with('error', 'Menu tersebut tidak lagi tersedia untuk dipesan.');
+        }
+
+        if ($request->jumlah > $menu->stok_porsi) {
+            return back()->with('error', 'Jumlah yang dipilih melebihi ketersediaan menu "'.$menu->nama_menu.'". Kurangi jumlah porsi atau pilih menu lain.');
         }
 
         $keranjang[$id_menu]['jumlah'] = (int) $request->jumlah;

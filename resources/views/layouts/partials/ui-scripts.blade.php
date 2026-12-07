@@ -210,6 +210,106 @@
             window.addEventListener('scroll', updateNavbar, { passive: true });
         }
 
+        const heroCarousel = document.querySelector('[data-hero-carousel]');
+        if (heroCarousel) {
+            const slidesElement = heroCarousel.querySelector('[data-hero-slides]');
+            const image = heroCarousel.querySelector('[data-hero-image]');
+            const fallback = heroCarousel.querySelector('[data-hero-fallback]');
+            const controls = heroCarousel.querySelector('[data-hero-controls]');
+            const previousButton = heroCarousel.querySelector('[data-hero-previous]');
+            const nextButton = heroCarousel.querySelector('[data-hero-next]');
+            const category = heroCarousel.querySelector('[data-hero-category]');
+            const title = heroCarousel.querySelector('[data-hero-title]');
+            const price = heroCarousel.querySelector('[data-hero-price]');
+            const stockStatus = heroCarousel.querySelector('[data-hero-status]');
+            const count = heroCarousel.querySelector('[data-hero-count]');
+            const announcement = heroCarousel.querySelector('[data-hero-announcement]');
+            const slides = JSON.parse(slidesElement.textContent);
+
+            if (Array.isArray(slides) && slides.length > 1 && image && fallback && controls) {
+                let activeIndex = 0;
+                let requestId = 0;
+                let animationFrame = 0;
+
+                const preloadImage = (source) => new Promise((resolve) => {
+                    const preloadedImage = new Image();
+                    let isResolved = false;
+                    const finish = (loaded) => {
+                        if (isResolved) return;
+                        isResolved = true;
+                        resolve(loaded ? preloadedImage : null);
+                    };
+                    preloadedImage.onload = () => finish(true);
+                    preloadedImage.onerror = () => finish(false);
+                    preloadedImage.src = source;
+                    if (preloadedImage.complete) finish(preloadedImage.naturalWidth > 0);
+                });
+
+                const showSlide = async (direction) => {
+                    activeIndex = (activeIndex + direction + slides.length) % slides.length;
+                    const currentRequestId = ++requestId;
+                    const slide = slides[activeIndex];
+
+                    heroCarousel.setAttribute('aria-busy', 'true');
+                    count.textContent = 'Memuat...';
+                    announcement.textContent = `Memuat foto menu ${activeIndex + 1} dari ${slides.length}.`;
+
+                    const preloadedImage = await preloadImage(slide.src);
+                    if (currentRequestId !== requestId) return;
+
+                    heroCarousel.removeAttribute('aria-busy');
+                    category.textContent = slide.category;
+                    title.textContent = slide.name;
+                    price.textContent = slide.price;
+                    stockStatus.textContent = slide.status || '';
+                    stockStatus.hidden = !slide.status;
+                    count.textContent = `${activeIndex + 1} / ${slides.length}`;
+
+                    image.classList.remove('is-entering-next', 'is-entering-previous');
+                    if (preloadedImage) {
+                        image.src = preloadedImage.src;
+                        image.alt = slide.alt;
+                        image.hidden = false;
+                        fallback.hidden = true;
+                        cancelAnimationFrame(animationFrame);
+                        animationFrame = requestAnimationFrame(() => {
+                            image.classList.add(direction > 0 ? 'is-entering-next' : 'is-entering-previous');
+                        });
+                        announcement.textContent = `Foto menu ${activeIndex + 1} dari ${slides.length}: ${slide.name}.`;
+                    } else {
+                        image.hidden = true;
+                        fallback.hidden = false;
+                        fallback.setAttribute('aria-label', `Foto menu ${slide.name} belum tersedia.`);
+                        announcement.textContent = `Foto menu ${slide.name} tidak dapat dimuat.`;
+                    }
+                };
+
+                const showImageFallback = () => {
+                    image.hidden = true;
+                    fallback.hidden = false;
+                    fallback.setAttribute('aria-label', `Foto menu ${title.textContent} belum tersedia.`);
+                };
+
+                image.addEventListener('error', showImageFallback);
+                if (image.complete && image.naturalWidth === 0) showImageFallback();
+                previousButton.addEventListener('click', () => showSlide(-1));
+                nextButton.addEventListener('click', () => showSlide(1));
+                heroCarousel.addEventListener('keydown', (event) => {
+                    if (event.key === 'ArrowLeft') {
+                        event.preventDefault();
+                        showSlide(-1);
+                    } else if (event.key === 'ArrowRight') {
+                        event.preventDefault();
+                        showSlide(1);
+                    }
+                });
+                image.addEventListener('animationend', () => {
+                    image.classList.remove('is-entering-next', 'is-entering-previous');
+                });
+                controls.hidden = false;
+            }
+        }
+
         const lightbox = document.getElementById('galleryLightbox');
         if (lightbox) {
             const triggers = Array.from(document.querySelectorAll('[data-gallery-image]'));

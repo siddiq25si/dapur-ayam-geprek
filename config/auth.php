@@ -44,11 +44,11 @@ return [
         ],
         'admin' => [
             'driver' => 'session',
-            'provider' => 'users',
+            'provider' => 'admins',
         ],
         'pelanggan' => [
             'driver' => 'session',
-            'provider' => 'users',
+            'provider' => 'pelanggans',
         ],
     ],
 
@@ -71,6 +71,16 @@ return [
 
     'providers' => [
         'users' => [
+            'driver' => 'eloquent',
+            'model' => env('AUTH_MODEL', User::class),
+        ],
+
+        'admins' => [
+            'driver' => 'eloquent',
+            'model' => env('AUTH_MODEL', User::class),
+        ],
+
+        'pelanggans' => [
             'driver' => 'eloquent',
             'model' => env('AUTH_MODEL', User::class),
         ],

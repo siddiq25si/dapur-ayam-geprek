@@ -23,7 +23,7 @@
                     <label for="nama_menu" class="form-label fw-semibold">Nama Menu <span class="text-danger">*</span></label>
                     <input type="text" id="nama_menu" name="nama_menu"
                            class="form-control @error('nama_menu') is-invalid @enderror"
-                           placeholder="Contoh: Paket Kotak Ayam Geprek Sambal Ijo"
+                           placeholder="Contoh: Paket 1 (Nasi, Ayam Geprek Original, Es Teh Manis)"
                            value="{{ old('nama_menu') }}" required>
                     @error('nama_menu')
                         <div class="invalid-feedback">{{ $message }}</div>
@@ -61,7 +61,7 @@
                     <input type="number" id="stok_porsi" name="stok_porsi" min="0"
                            class="form-control @error('stok_porsi') is-invalid @enderror"
                            placeholder="50"
-                           value="{{ old('stok_porsi', 50) }}" required>
+                           value="{{ old('stok_porsi', 25) }}" required>
                     @error('stok_porsi')
                         <div class="invalid-feedback">{{ $message }}</div>
                     @enderror
@@ -88,8 +88,22 @@
                     @enderror
                 </div>
 
+                <div class="col-12">
+                    <input type="hidden" name="is_active" value="0">
+                    <div class="form-check">
+                        <input type="checkbox" id="is_active" name="is_active" value="1"
+                               class="form-check-input @error('is_active') is-invalid @enderror"
+                               {{ old('is_active', '1') == '1' ? 'checked' : '' }}>
+                        <label for="is_active" class="form-check-label fw-semibold">Tampilkan di katalog pelanggan</label>
+                        <div class="form-text">Nonaktifkan untuk menyimpan menu sebagai arsip tanpa menghapus datanya.</div>
+                        @error('is_active')
+                            <div class="invalid-feedback">{{ $message }}</div>
+                        @enderror
+                    </div>
+                </div>
+
                 <div class="col-md-6">
-                    <label for="foto" class="form-label fw-semibold">Foto Makanan (JPG, PNG, WEBP, maksimal 2 MB)</label>
+                    <label for="foto" class="form-label fw-semibold">Foto Makanan (JPG, PNG, WEBP, maksimal 5 MB)</label>
                     <input type="file" id="foto" name="foto" accept="image/jpeg,image/png,image/webp" data-image-preview="menuImagePreview"
                            class="form-control @error('foto') is-invalid @enderror">
                     @error('foto')

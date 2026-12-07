@@ -85,7 +85,7 @@
                             <input type="file" id="foto_galeri" name="foto_galeri[]" accept="image/jpeg,image/png,image/webp" multiple required
                                    data-gallery-preview="galleryUploadPreview" data-gallery-count="#galleryUploadCount"
                                    class="form-control @error('foto_galeri') is-invalid @enderror @error('foto_galeri.*') is-invalid @enderror">
-                            <div class="form-text">Tahan tombol <strong>Ctrl</strong> untuk memilih banyak gambar (JPG/PNG/WEBP, maks. 2 MB/foto).</div>
+                            <div class="form-text">Tahan tombol <strong>Ctrl</strong> untuk memilih banyak gambar (JPG/PNG/WEBP, maks. 5 MB/foto).</div>
                             @error('foto_galeri')
                                 <div class="invalid-feedback d-block">{{ $message }}</div>
                             @enderror

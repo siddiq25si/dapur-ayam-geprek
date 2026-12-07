@@ -1,12 +1,12 @@
-@props(['menu'])
+@props(['menu', 'bento' => false, 'featured' => false])
 
 @php
     $tersedia = $menu->status_menu === 'Tersedia' && $menu->stok_porsi > 0;
     $statusTidakTersedia = $menu->stok_porsi <= 0 ? 'Stok Habis' : 'Tidak Tersedia';
 @endphp
 
-<div class="col-md-6 col-lg-4">
-    <article class="card h-100 border menu-card">
+<div class="{{ $bento ? 'menu-bento-item' : 'col-md-6 col-lg-4' }} {{ $featured ? 'menu-bento-item--featured' : '' }}">
+    <article class="card h-100 border menu-card {{ $featured ? 'menu-card--featured' : '' }}">
         <div class="menu-card-image position-relative bg-light">
             @if ($menu->foto)
                 <img src="{{ asset('storage/' . $menu->foto) }}"

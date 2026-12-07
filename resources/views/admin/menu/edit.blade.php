@@ -33,6 +33,9 @@
                 <div class="col-md-6">
                     <label for="kategori_menu" class="form-label fw-semibold">Kategori Menu <span class="text-danger">*</span></label>
                     <select id="kategori_menu" name="kategori_menu" class="form-select @error('kategori_menu') is-invalid @enderror" required>
+                        @if (!in_array(old('kategori_menu', $menu->kategori_menu), $kategoriList, true))
+                            <option value="" selected disabled>-- Pilih kategori resmi --</option>
+                        @endif
                         @foreach ($kategoriList as $kat)
                             <option value="{{ $kat }}" {{ old('kategori_menu', $menu->kategori_menu) == $kat ? 'selected' : '' }}>
                                 {{ $kat }}
@@ -84,11 +87,25 @@
                     @enderror
                 </div>
 
+                <div class="col-12">
+                    <input type="hidden" name="is_active" value="0">
+                    <div class="form-check">
+                        <input type="checkbox" id="is_active" name="is_active" value="1"
+                               class="form-check-input @error('is_active') is-invalid @enderror"
+                               {{ old('is_active', $menu->is_active ? '1' : '0') == '1' ? 'checked' : '' }}>
+                        <label for="is_active" class="form-check-label fw-semibold">Tampilkan di katalog pelanggan</label>
+                        <div class="form-text">Nonaktifkan untuk mengarsipkan menu dan mempertahankan riwayat pesanan.</div>
+                        @error('is_active')
+                            <div class="invalid-feedback">{{ $message }}</div>
+                        @enderror
+                    </div>
+                </div>
+
                 <div class="col-md-6">
                     <label for="foto" class="form-label fw-semibold">Ganti Foto Makanan (Opsional)</label>
                     <input type="file" id="foto" name="foto" accept="image/jpeg,image/png,image/webp" data-image-preview="menuImagePreview"
                            class="form-control @error('foto') is-invalid @enderror">
-                    <small class="text-muted">Biarkan kosong jika tidak ingin mengganti foto saat ini.</small>
+                    <small class="text-muted">Biarkan kosong jika tidak ingin mengganti foto saat ini. Ukuran maksimal 5 MB.</small>
                     @error('foto')
                         <div class="invalid-feedback">{{ $message }}</div>
                     @enderror

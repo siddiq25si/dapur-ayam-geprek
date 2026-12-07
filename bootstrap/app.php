@@ -1,8 +1,12 @@
 <?php
 
+use App\Http\Middleware\CheckIsLogin;
+use App\Http\Middleware\CheckRole;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
@@ -11,9 +15,29 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        $middleware->redirectGuestsTo(function (Request $request): string {
+            return $request->is('admin', 'admin/*')
+                ? route('admin.login')
+                : route('login');
+        });
+
+        $middleware->redirectUsersTo(function (Request $request): string {
+            if ($request->routeIs('admin.login')) {
+                return route('admin.dashboard');
+            }
+
+            if ($request->routeIs('login', 'register')) {
+                return route('home');
+            }
+
+            return Auth::guard('admin')->check()
+                ? route('admin.dashboard')
+                : route('home');
+        });
+
         $middleware->alias([
-            'checkislogin' => \App\Http\Middleware\CheckIsLogin::class,
-            'checkrole'    => \App\Http\Middleware\CheckRole::class,
+            'checkislogin' => CheckIsLogin::class,
+            'checkrole' => CheckRole::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
